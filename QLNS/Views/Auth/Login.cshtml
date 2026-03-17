@@ -1,0 +1,280 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Đăng nhập</title>
+    <link href="@Url.Content("~/Content/Login.css")" rel="stylesheet" />
+
+    <style>
+        /* Chỉ bổ sung nhỏ để hỗ trợ truy cập, không phá cấu hình cũ */
+
+        .sr-only {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .login-help {
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .help-btn {
+            background: #f3f3f3;
+            border: 1px solid #ccc;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .help-btn:focus,
+            .login-btn:focus,
+            .login-input:focus,
+            .forgot-link:focus {
+                outline: 3px solid #1a73e8;
+                outline-offset: 2px;
+            }
+
+        .shortcut-note {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .login-error {
+            color: #b00020;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Cột trái (ảnh) -->
+        <div class="login-left">
+            <img src="~/Content/Images/nen.jpg"
+                 alt="Ảnh minh họa trang đăng nhập"
+                 class="login-img" />
+        </div>
+
+        <!-- Cột phải (form) -->
+        <div class="login-right">
+            <div class="login-box">
+                <h2 class="login-title" id="loginTitle">ĐĂNG NHẬP</h2>
+
+                <!--
+        aria-live giúp trình đọc màn hình đọc nội dung lỗi khi nó xuất hiện
+    -->
+                @if (ViewBag.Err != null)
+                {
+                    <div class="login-error" id="errorBox" aria-live="assertive" role="alert">
+                        @ViewBag.Err
+                    </div>
+                }
+
+                @using (Html.BeginForm("Login", "Auth", FormMethod.Post, new { id = "loginForm" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <!-- Label ẩn cho screen reader -->
+                    <label for="username" class="sr-only">Tên đăng nhập</label>
+                    <div class="login-field">
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Tên đăng nhập"
+                               class="login-input"
+                               required
+                               autocomplete="username"
+                               accesskey="u"
+                               aria-label="Tên đăng nhập. Phím tắt Alt cộng U" />
+                    </div>
+
+                    <!-- Label ẩn cho screen reader -->
+                    <label for="password" class="sr-only">Mật khẩu</label>
+                    <div class="login-field">
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Mật khẩu"
+                               class="login-input"
+                               required
+                               autocomplete="current-password"
+                               accesskey="p"
+                               aria-label="Mật khẩu. Phím tắt Alt cộng P" />
+                    </div>
+
+                    <button type="submit"
+                            id="btnLogin"
+                            class="login-btn"
+                            accesskey="l"
+                            aria-label="Đăng nhập. Phím tắt Alt cộng L">
+                        Đăng nhập
+                    </button>
+
+                    <div class="login-help">
+                        <button type="button"
+                                id="btnHelp"
+                                class="help-btn"
+                                accesskey="h"
+                                aria-label="Nghe hướng dẫn đăng nhập. Phím tắt Alt cộng H">
+                            Nghe hướng dẫn
+                        </button>
+                    </div>
+
+                    <div class="shortcut-note" aria-live="polite">
+                        Phím tắt:
+                        Alt + U tới tên đăng nhập,
+                        Alt + P tới mật khẩu,
+                        Alt + L để đăng nhập,
+                        Alt + H để nghe hướng dẫn.
+                    </div>
+
+                    <a href="#" class="forgot-link">Quên mật khẩu</a>
+                }
+
+                <p class="login-quote">
+                    “Trách nhiệm không trừ một ai, deadline không sai một giờ”
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1) HÀM ĐỌC VĂN BẢN BẰNG GIỌNG NÓI
+           - Dùng Web Speech API của trình duyệt
+           - Ưu tiên giọng tiếng Việt nếu có
+        ========================================================== */
+        function speak(text) {
+            if (!text || !window.speechSynthesis) return;
+
+            // Hủy câu đang đọc trước đó để tránh chồng âm
+            window.speechSynthesis.cancel();
+
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "vi-VN";
+            utter.rate = 1;
+            utter.pitch = 1;
+            utter.volume = 1;
+
+            function setVietnameseVoiceAndSpeak() {
+                var voices = window.speechSynthesis.getVoices();
+
+                var viVoice = voices.find(function (v) {
+                    return v.lang === "vi-VN";
+                }) || voices.find(function (v) {
+                    return v.lang && v.lang.toLowerCase().indexOf("vi") >= 0;
+                });
+
+                if (viVoice) {
+                    utter.voice = viVoice;
+                }
+
+                window.speechSynthesis.speak(utter);
+            }
+
+            // Một số trình duyệt load voice chậm
+            if (window.speechSynthesis.getVoices().length === 0) {
+                window.speechSynthesis.onvoiceschanged = function () {
+                    setVietnameseVoiceAndSpeak();
+                };
+            } else {
+                setVietnameseVoiceAndSpeak();
+            }
+        }
+
+        /* =========================================================
+           2) HÀM ĐỌC HƯỚNG DẪN
+        ========================================================== */
+        function readHelp() {
+            var helpText =
+                "Hướng dẫn đăng nhập. " +
+                "Nhấn Alt U để chuyển tới ô tên đăng nhập. " +
+                "Nhấn Alt P để chuyển tới ô mật khẩu. " +
+                "Nhấn Alt L để đăng nhập. " +
+                "Nhấn Alt H để nghe lại hướng dẫn. " +
+                "Sau khi nhập xong tên đăng nhập và mật khẩu, bạn có thể nhấn Enter hoặc Alt L để gửi biểu mẫu.";
+
+            speak(helpText);
+        }
+
+        /* =========================================================
+           3) GÁN SỰ KIỆN CHO NÚT HƯỚNG DẪN
+        ========================================================== */
+        document.getElementById("btnHelp").addEventListener("click", function () {
+            readHelp();
+        });
+
+        /* =========================================================
+           4) PHÍM TẮT TRUY CẬP NHANH
+           - Alt + U: tới ô username
+           - Alt + P: tới ô password
+           - Alt + L: submit form
+           - Alt + H: nghe hướng dẫn
+        ========================================================== */
+        document.addEventListener("keydown", function (e) {
+            var key = (e.key || "").toLowerCase();
+
+            if (e.altKey && key === "u") {
+                e.preventDefault();
+                document.getElementById("username").focus();
+                speak("Đã chuyển tới ô tên đăng nhập");
+            }
+
+            if (e.altKey && key === "p") {
+                e.preventDefault();
+                document.getElementById("password").focus();
+                speak("Đã chuyển tới ô mật khẩu");
+            }
+
+            if (e.altKey && key === "l") {
+                e.preventDefault();
+                document.getElementById("btnLogin").click();
+            }
+
+            if (e.altKey && key === "h") {
+                e.preventDefault();
+                readHelp();
+            }
+        });
+
+        /* =========================================================
+           5) TỰ ĐỘNG FOCUS VÀO Ô USERNAME KHI MỞ TRANG
+        ========================================================== */
+        window.addEventListener("load", function () {
+            var usernameInput = document.getElementById("username");
+            if (usernameInput) {
+                usernameInput.focus();
+            }
+        });
+
+        /* =========================================================
+           6) ĐỌC LỖI NẾU BACKEND TRẢ VỀ ViewBag.Err
+        ========================================================== */
+        window.addEventListener("load", function () {
+            var errorBox = document.getElementById("errorBox");
+            if (errorBox && errorBox.innerText.trim() !== "") {
+                speak(errorBox.innerText.trim());
+            }
+        });
+
+        /* =========================================================
+           7) HỖ TRỢ ENTER
+           - thực ra form đã tự submit khi Enter
+           - đoạn này chỉ để làm rõ hành vi nếu cần mở rộng sau này
+        ========================================================== */
+        document.getElementById("loginForm").addEventListener("submit", function () {
+            // Có thể thêm đọc thông báo "Đang xử lý đăng nhập" nếu muốn
+            // speak("Đang xử lý đăng nhập");
+        });
+    </script>
+</body>
+</html>

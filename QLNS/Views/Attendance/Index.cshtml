@@ -1,0 +1,313 @@
+﻿@model IEnumerable<QLNS.Models.nhanvien>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string role = Session["role"] != null ? Session["role"].ToString() : "";
+}
+
+@section styles{
+    <style>
+
+        #reader {
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            border: 2px solid #eee;
+            border-radius: 10px;
+        }
+
+        #video {
+            width: 100%;
+            max-width: 450px;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+        }
+
+        .scanner-box {
+            padding: 20px;
+            border: 1px dashed #007bff;
+            border-radius: 15px;
+            background: #fff;
+        }
+
+        .qr-common {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+    </style>
+}
+
+<div class="container py-4">
+
+    @if (role == "Admin" || role == "Quản lý")
+    {
+
+        <div class="qr-common shadow">
+
+            <h3 class="text-primary">
+                <i class="fas fa-qrcode"></i>
+                QR chấm công
+            </h3>
+
+            <img id="dynamicQR"
+                 src="@Url.Action("DynamicQR")"
+                 class="img-fluid border rounded shadow" />
+
+            <p class="mt-3">
+                Mã tự đổi sau
+                <strong>
+                    <span id="countdown">30</span> giây
+                </strong>
+            </p>
+
+        </div>
+
+        <div class="mt-3">
+
+            <a href="@Url.Action("DailyReport")"
+               class="btn btn-lg btn-info">
+
+                Xem báo cáo chấm công
+
+            </a>
+
+        </div>
+
+    }
+
+    @if (role == "Nhân viên")
+    {
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="scanner-box shadow">
+
+                    <h5>Quét QR để chấm công</h5>
+
+                    <div id="reader"></div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="scanner-box shadow text-center">
+
+                    <h5>Chấm công bằng khuôn mặt</h5>
+
+                    <video id="video" autoplay muted></video>
+
+                    <br /><br />
+
+                    <button id="faceBtn"
+                            class="btn btn-success"
+                            onclick="checkFace()">
+
+                        Chấm công FaceID
+
+                    </button>
+
+                    <canvas id="canvas" style="display:none"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>
+
+@section scripts{
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+    <script>
+
+$(document).ready(function(){
+
+/* ======================
+ADMIN QR REFRESH
+====================== */
+
+@if(role=="Admin" || role=="Quản lý")
+{
+<text>
+
+let seconds=30;
+
+const qr=document.getElementById("dynamicQR");
+
+function refreshQR(){
+
+qr.src='@Url.Action("DynamicQR")?_='+new Date().getTime();
+
+seconds=30;
+
+}
+
+setInterval(function(){
+
+seconds--;
+
+$("#countdown").text(seconds);
+
+if(seconds<=0){
+
+refreshQR();
+
+}
+
+},1000);
+
+</text>
+}
+
+/* ======================
+NHÂN VIÊN
+====================== */
+
+@if(role=="Nhân viên")
+{
+<text>
+
+/* ===== QR SCANNER ===== */
+
+const html5QrCode=new Html5Qrcode("reader");
+
+const config={
+fps:10,
+qrbox:{width:250,height:250}
+};
+
+Html5Qrcode.getCameras().then(devices=>{
+
+if(devices && devices.length){
+
+let cameraId=devices[0].id;
+
+html5QrCode.start(
+cameraId,
+config,
+(decodedText)=>{
+
+console.log("QR:",decodedText);
+
+if(decodedText.includes("QLNS")){
+
+html5QrCode.stop();
+
+alert("Đang chấm công...");
+
+window.location.href=
+'@Url.Action("Scan","Attendance")?id='
++encodeURIComponent(decodedText);
+
+}
+else{
+
+alert("QR không hợp lệ");
+
+}
+
+}
+);
+
+}
+
+});
+
+
+/* ===== CAMERA FACE ===== */
+
+startCamera();
+
+</text>
+}
+
+});
+
+
+/* ======================
+START CAMERA
+====================== */
+
+async function startCamera(){
+
+try{
+
+let stream=await navigator.mediaDevices.getUserMedia({video:true});
+
+document.getElementById("video").srcObject=stream;
+
+}
+catch(err){
+
+alert("Không mở được camera");
+
+console.log(err);
+
+}
+
+}
+
+
+/* ======================
+FACE CHECK
+====================== */
+
+async function checkFace(){
+
+let video=document.getElementById("video");
+
+let canvas=document.getElementById("canvas");
+
+canvas.width=video.videoWidth;
+
+canvas.height=video.videoHeight;
+
+let ctx=canvas.getContext("2d");
+
+ctx.drawImage(video,0,0);
+
+let img=canvas.toDataURL("image/png");
+
+fetch("/Attendance/VerifyFace",{
+
+method:"POST",
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({image:img})
+
+})
+.then(res=>res.text())
+.then(data=>{
+
+alert(data);
+
+location.reload();
+
+})
+.catch(err=>{
+
+console.log(err);
+
+alert("Lỗi FaceID");
+
+});
+
+}
+
+    </script>
+
+}

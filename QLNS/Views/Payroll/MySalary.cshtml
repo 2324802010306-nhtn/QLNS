@@ -1,0 +1,49 @@
+﻿@model List<QLNS.Models.chitietluong>
+
+@{
+    // 1. TÍNH TỔNG LƯƠNG TỪ TẤT CẢ CÁC THÁNG ĐỂ HIỂN THỊ TRÊN CÙNG
+    //    Sử dụng GetValueOrDefault() để xử lý các giá trị TongLuong null
+    decimal tongTatCaLuong = Model.Sum(x => x.TongLuong.GetValueOrDefault());
+}
+
+<h4>LƯƠNG CỦA TÔI</h4>
+
+<h5 class="mb-4">
+    Tổng tất cả lương: <strong>@tongTatCaLuong.ToString("N0") VNĐ</strong>
+</h5>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tháng</th>
+            <th>Năm</th>
+            <th>Giờ làm</th>
+            <th>Lương CB</th>
+            <th>Lương giờ</th>
+            <th>Phụ cấp</th>
+            <th>Thưởng</th>
+            <th>Phạt</th>
+            <th>Tổng lương</th>
+            <th>Trạng thái</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.Thang</td>
+                <td>@x.Nam</td>
+                <td>@x.GioLam</td>
+                <td>@x.LuongCoBan.GetValueOrDefault().ToString("N0")</td>
+                <td>@x.LuongTheoGio.GetValueOrDefault().ToString("N0")</td>
+                <td>@x.PhuCap.GetValueOrDefault().ToString("N0")</td>
+                <td>@x.Thuong.GetValueOrDefault().ToString("N0")</td>
+                <td>@x.Phat.GetValueOrDefault().ToString("N0")</td>
+
+                <td>@x.TongLuong.GetValueOrDefault().ToString("N0")</td>
+
+                <td>@x.TrangThai</td>
+            </tr>
+        }
+    </tbody>
+</table>

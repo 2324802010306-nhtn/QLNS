@@ -1,0 +1,116 @@
+﻿@model IEnumerable<QLNS.Models.nhanvien>
+@{
+    ViewBag.Title = "Nhân sự";
+
+    // Sửa lỗi C# 5: Kiểm tra null theo cách truyền thống để tương thích với trình biên dịch cũ
+    string currentRole = Session["role"] != null ? Session["role"].ToString() : "";
+    bool isManager = currentRole == "Admin" || currentRole == "Quản lý";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary mb-0">Danh sách nhân sự</h2>
+
+        @* Chỉ hiển thị nút Thêm mới nếu là Quản lý/Admin *@
+        @if (isManager)
+        {
+            <a href="@Url.Action("Create")" class="btn btn-success shadow-sm">
+                <i class="fas fa-plus-circle me-1"></i> Thêm nhân viên
+            </a>
+        }
+    </div>
+
+    <form class="row g-2 mb-4" method="get">
+        <div class="col-md-5 col-lg-4">
+            <div class="input-group">
+                <input name="q" class="form-control" placeholder="Tìm tên, SĐT hoặc email..." value="@Request["q"]" />
+                <button class="btn btn-primary" type="submit">
+                    <i class="fas fa-search"></i> Tìm kiếm
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-3">
+        @foreach (var x in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0 rounded-3">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-grow-1">
+                                <h6 class="card-title mb-0 fw-bold text-dark">@x.hoten</h6>
+                                <small class="text-muted">Mã NV: @x.manv</small>
+                            </div>
+                            @if (x.trangthai == "Đang làm")
+                            {
+                                <span class="badge bg-light-success text-success fw-normal">Hoạt động</span>
+                            }
+                        </div>
+
+                        <div class="small text-muted mb-1">
+                            <i class="fas fa-envelope me-2"></i>@x.email
+                        </div>
+                        <div class="small text-muted mb-3">
+                            <i class="fas fa-phone me-2"></i>@x.sdt
+                        </div>
+
+                        <div class="pt-3 border-top d-flex gap-2">
+                            @* Nhân viên nào cũng có quyền xem chi tiết *@
+                            <a href="@Url.Action("Details", new { id = x.manv })" class="btn btn-sm btn-outline-primary flex-fill">
+                                <i class="fas fa-eye me-1"></i> Xem
+                            </a>
+
+                            @* Phân quyền: Chỉ Quản lý mới thấy nút Sửa/Xóa *@
+                            @if (isManager)
+                            {
+                                <a href="@Url.Action("Edit", new { id = x.manv })" class="btn btn-sm btn-outline-warning flex-fill">
+                                    <i class="fas fa-edit me-1"></i> Sửa
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger flex-fill" onclick="confirmDelete(@x.manv, '@x.hoten')">
+                                    <i class="fas fa-trash-alt me-1"></i> Xóa
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Hàm xử lý xóa bằng Ajax để không load lại trang nếu không cần thiết
+        function confirmDelete(id, name) {
+            if (confirm("Bạn có chắc chắn muốn cho nhân viên '" + name + "' nghỉ việc không?")) {
+                $.post('@Url.Action("Delete", "Employees")', { id: id }, function (res) {
+                    if (res.success) {
+                        alert("Đã cập nhật trạng thái nghỉ việc thành công!");
+                        location.reload(); // Tải lại danh sách để cập nhật giao diện
+                    } else {
+                        alert(res.message || "Không thể thực hiện thao tác này.");
+                    }
+                }).fail(function() {
+                    alert("Lỗi kết nối hoặc bạn không có đủ quyền hạn.");
+                });
+            }
+        }
+    </script>
+}
+
+<style>
+    /* Một chút CSS để giao diện chuyên nghiệp hơn */
+    .card {
+        transition: transform 0.2s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .bg-light-success {
+        background-color: #e8fadf;
+        color: #28a745;
+    }
+</style>

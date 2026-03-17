@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="153fcc24e9204e6c8364ea1b7c6e6178" Name="Diagram1" ZoomLevel="71">
+        <EntityTypeShape EntityType="ql_nhanvienModel.Attendance" Width="1.5" PointX="7.5" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.baocao_congviec" Width="1.5" PointX="7.5" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.baocao_taptin" Width="1.5" PointX="9.75" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.chitietluong" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.chucvu" Width="1.5" PointX="3" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.congviec" Width="1.5" PointX="10.5" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.dangnhap" Width="1.5" PointX="3" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.duan" Width="1.5" PointX="8.25" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.lichca" Width="1.5" PointX="12.75" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.lichlamviec" Width="1.5" PointX="10.5" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.lichsu_danhgia" Width="1.5" PointX="15.75" PointY="22.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.nhacnho" Width="1.5" PointX="12.75" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.nhanvien" Width="1.5" PointX="5.25" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.NhanVienLuong" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.PhanCong" Width="1.5" PointX="15.75" PointY="19.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.phongban" Width="1.5" PointX="3" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.quenmk" Width="1.5" PointX="5.25" PointY="26.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.thamgia_duan" Width="1.5" PointX="7.5" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.thongbao" Width="1.5" PointX="7.5" PointY="37.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.TimeLog" Width="1.5" PointX="12.75" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.vaitro" Width="1.5" PointX="0.75" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.v_ChiTietCongViec" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__Attendanc__EmpId__2DE6D218" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__baocao_co__nguoi__3F115E1A" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__baocao_con__macv__3D2915A8" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__baocao_con__manv__3E1D39E1" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__baocao_ta__mabao__44CA3770" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__lichsu_da__mabao__489AC854" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__nhanvien__tenchu__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__congviec__malv__0D7A0286" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__congviec__nguoig__0E6E26BF" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__lichca__macv__2B0A656D" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__nhacnho__macv__208CD6FA" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__PhanCong__macv__1332DBDC" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__TimeLog__macv__2645B050" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__dangnhap__mavt__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__nhanvien__madang__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__quenmk__madangnh__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__lichlamvie__mada__02084FDA" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__thamgia_du__mada__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__lichca__manv__2A164134" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__lichlamvie__manv__01142BA1" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__lichsu_da__nguoi__498EEC8D" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__nhanvien__maphon__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__PhanCong__manv__14270015" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__thamgia_du__manv__7B5B524B" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__thongbao__nguoi___367C1819" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__thongbao__nguoin__3587F3E0" ManuallyRouted="false" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__TimeLog__manv__25518C17" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.LichSuTangLuong" Width="1.5" PointX="7.5" PointY="26.125" />
+        <AssociationConnector Association="ql_nhanvienModel.FK__LichSuTan__NgayT__634EBE90" />
+        <AssociationConnector Association="ql_nhanvienModel.FK_ChiTietLuong_NhanVien" />
+        <AssociationConnector Association="ql_nhanvienModel.FK_NhanVienLuong_NhanVien" />
+        <EntityTypeShape EntityType="ql_nhanvienModel.LoginFailLog" Width="1.5" PointX="5.375" PointY="0.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

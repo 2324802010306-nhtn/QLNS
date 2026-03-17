@@ -1,0 +1,206 @@
+﻿@model baocao_congviec
+@{
+    ViewBag.Title = "Chi tiết báo cáo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .detail-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 20px;
+    }
+
+    .left-column {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .right-column {
+        flex: 1.3;
+        min-width: 340px;
+    }
+
+    .attachment-item {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+        .attachment-item img {
+            max-width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .attachment-item .file-title {
+            font-size: 1.8em;
+            margin: 12px 0 8px;
+            color: #333;
+        }
+
+        .attachment-item a {
+            color: #007bff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .attachment-item a:hover {
+                text-decoration: underline;
+            }
+
+    @@media (max-width: 768px) {
+        .detail-container {
+            flex-direction: column;
+        }
+
+        .left-column, .right-column {
+            flex: none;
+        }
+    }
+</style>
+
+<h2>Chi tiết báo cáo</h2>
+
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <div class="panel-heading">
+            <strong>@Model.tieude</strong> -
+            <strong>@(Model.nhanvien != null ? Model.nhanvien.hoten : "Không tìm thấy người báo cáo")</strong>
+        </div>
+    </div>
+
+    <div class="panel-body">
+        <!-- CHIA 2 CỘT TẠI ĐÂY -->
+        <div class="detail-container">
+
+            <!-- CỘT TRÁI: File đính kèm -->
+            <div class="left-column">
+                @if (Model.baocao_taptin != null && Model.baocao_taptin.Any())
+                {
+                    <p><strong>File đính kèm:</strong></p>
+                    foreach (var f in Model.baocao_taptin)
+                    {
+                        string rawPath = f.duongdan ?? "";
+                        string fileUrl = rawPath.StartsWith("~") ? rawPath : "~" + rawPath.TrimStart('/');
+                        string fullUrl = Url.Content(fileUrl);
+                        string fileName = System.IO.Path.GetFileName(rawPath);
+                        string ext = System.IO.Path.GetExtension(rawPath).ToLowerInvariant();
+
+                        bool isImage = ext == ".jpg" || ext == ".jpeg" || ext == ".png" ||
+                                      ext == ".gif" || ext == ".bmp" || ext == ".webp";
+
+                        <div class="attachment-item">
+                            @if (isImage)
+                            {
+                                <a href="@fullUrl" target="_blank">
+                                    <img src="@fullUrl" alt="@fileName" />
+                                </a>
+                            }
+                            else
+                            {
+                                <div style="height:300px; background:#eee; border:2px dashed #ccc; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                                    <i class="fa fa-file-text-o fa-5x text-muted"></i>
+                                </div>
+                            }
+
+                            <div class="file-title"></div>
+                            <a href="@fullUrl" target="_blank">@fileName</a><br />
+                            <small style="color:#777;">(@ext.TrimStart('.'))</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p><em>Không có file đính kèm.</em></p>
+                }
+            </div>
+
+            <!-- CỘT PHẢI: Thông tin + Form -->
+            <div class="right-column">
+                <p><strong>Công việc:</strong> @Model.congviec.tieude</p>
+
+                <p>
+                    <strong>Nội dung:</strong><br />
+                    @if (Model.noidung != null)
+                    {
+                        @Html.Raw(Model.noidung.Replace("\n", "<br/>"))
+                    }
+                    else
+                    {
+                        <em>Không có nội dung</em>
+                    }
+                </p>
+
+                <p><strong>Ngày báo cáo:</strong> @Model.ngaybaocao</p>
+
+                <h4 style="color:#5cb85c; margin-top:30px;">Đánh giá báo cáo</h4>
+                <form id="formDanhGia" style="background:#f8fff8; padding:20px; border-radius:12px; border:1px solid #d4edda;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="mabaocao" value="@Model.mabaocao" />
+
+                    <div class="form-group">
+                        <label>Mức đánh giá <span style="color:red;">*</span></label>
+                        <select name="danhgia" class="form-control" required>
+                            <option value="">-- Chọn --</option>
+                            <option value="Tốt" @(Model.danhgia == "Tốt" ? "selected" : "")>Tốt</option>
+                            <option value="Khá" @(Model.danhgia == "Khá" ? "selected" : "")>Khá</option>
+                            <option value="Trung bình" @(Model.danhgia == "Trung bình" ? "selected" : "")>Trung bình</option>
+                            <option value="Yếu" @(Model.danhgia == "Yếu" ? "selected" : "")>Yếu</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Điểm (1-10) <span style="color:red;">*</span></label>
+                        <input type="number" name="diem" min="1" max="10" class="form-control"
+                               value="@Model.diem_danhgia" @(Model.trangthai == "Đã đánh giá" ? "readonly" : "") />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nhận xét</label>
+                        <textarea name="nhanxet" rows="4" class="form-control" placeholder="Nhập nhận xét của bạn..."
+                                  @(Model.trangthai == "Đã đánh giá" ? "readonly" : "")>@Model.nhanxet</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg">
+                        Gửi đánh giá
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== SCRIPT QUAN TRỌNG – ĐÃ SỬA ĐÚNG 100% ==================== -->
+<script>
+$(document).ready(function () {
+    $("#formDanhGia").submit(function (e) {
+        e.preventDefault();
+
+        var $btn = $(this).find("button");
+        $btn.prop("disabled", true).text("Đang gửi...");
+
+        $.ajax({
+            url: "@Url.Action("DanhGiaBaoCao", "Tasks")",
+            type: "POST",
+            data: $(this).serialize(),
+            success: function (res) {
+                alert(res.msg || "Đánh giá thành công!");
+                location.reload(true); // force reload
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.msg || "Lỗi server, vui lòng thử lại!");
+            },
+            complete: function () {
+                $btn.prop("disabled", false).text("Gửi đánh giá");
+            }
+        });
+    });
+});
+</script>

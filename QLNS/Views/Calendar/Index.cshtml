@@ -1,0 +1,110 @@
+﻿@{
+    ViewBag.Title = "Lịch làm việc";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet" />
+    <style>
+        #calendar {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .fc-button-primary {
+            background-color: #1976d2 !important;
+            border-color: #1976d2 !important;
+        }
+
+        .fc-event {
+            cursor: pointer;
+            border: none !important;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="m-0 text-primary">Lịch làm việc</h4>
+        <div class="d-flex gap-2">
+            <select id="emp" class="form-select" style="min-width:250px">
+                <option value="">-- Chọn nhân viên --</option>
+            </select>
+            <button id="btnAll" class="btn btn-outline-secondary px-4">Tất cả</button>
+        </div>
+    </div>
+
+    <div id="calendar"></div>
+</div>
+
+@section scripts{
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/locales/vi.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            let manv = null;
+
+            // Load danh sách nhân viên
+            $.getJSON('@Url.Action("EmployeeOptions")', function (data) {
+                let options = '<option value="">-- Chọn nhân viên --</option>';
+                data.forEach(emp => {
+                    options += `<option value="${emp.manv}">${emp.hoten}</option>`;
+                });
+                $('#emp').html(options);
+            });
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'vi',
+                height: 'auto',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                eventTimeFormat: {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                },
+                events: {
+                    url: '@Url.Action("GetEvents", "Calendar")',
+                    method: 'GET',
+                    extraParams: function () {
+                        return { manv: manv };
+                    },
+                    failure: function () {
+                        alert('Không tải được dữ liệu lịch. Vui lòng thử lại!');
+                    }
+                },
+             
+                // Tooltip khi hover sự kiện
+                eventDidMount: function (info) {
+                    info.el.title = info.event.title;
+                }
+
+            });
+
+            calendar.render();
+
+            // Lọc nhân viên
+            $('#emp').on('change', function () {
+                manv = this.value || null;
+                calendar.refetchEvents();
+            });
+
+            $('#btnAll').on('click', function () {
+                manv = null;
+                $('#emp').val('');
+                calendar.refetchEvents();
+            });
+        });
+    </script>
+}

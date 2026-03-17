@@ -1,0 +1,208 @@
+﻿@model List<QLNS.Models.PayVM>
+
+<h4>BẢNG LƯƠNG NHÂN VIÊN</h4>
+
+<form method="get" class="row g-2 mb-3">
+    <input type="hidden" name="page" value="1" />
+
+    <div class="col-md-2">
+        <select name="thang" class="form-select">
+            @for (int i = 1; i <= 12; i++)
+            {
+                <option value="@i" @(i == ViewBag.Thang ? "selected" : "")>
+                    Tháng @i
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <select name="nam" class="form-select">
+            @for (int y = 2023; y <= DateTime.Now.Year + 1; y++)
+            {
+                <option value="@y" @(y == ViewBag.Nam ? "selected" : "")>
+                    @y
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <input name="q"
+               value="@ViewBag.SearchQuery"
+               class="form-control"
+               placeholder="Tên / phòng ban / chức vụ" />
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            Lọc
+        </button>
+    </div>
+
+    <div class="col-md-2">
+        <a class="btn btn-secondary w-100"
+           href="@Url.Action("Index","Payroll")">
+            Reset
+        </a>
+    </div>
+</form>
+
+
+<hr />
+
+<div class="row mb-3">
+    <div class="col-md-3">Tổng NV: <b>@ViewBag.TongNV</b></div>
+    <div class="col-md-3">Tổng giờ làm: <b>@ViewBag.TongGioLam</b></div>
+    <div class="col-md-3">Tổng quỹ lương: <b>@ViewBag.TongLuong.ToString("N0")</b></div>
+    <div class="col-md-3">Đã TT: <b>@ViewBag.DaThanhToan</b></div>
+</div>
+
+<a class="btn btn-success mb-3"
+   href="@Url.Action("ExportExcel","Payroll",
+        new { thang = ViewBag.Thang, nam = ViewBag.Nam })">
+    Xuất Excel
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nhân viên</th>
+            <th>Giờ làm</th>
+            <th>Thưởng</th>
+            <th>Phụ cấp</th>
+            <th>Phạt</th>
+            <th>Tổng lương</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var x in Model)
+        {
+            bool daTT = x.TrangThai == "Đã TT";
+
+            <tr>
+                <td>@x.Hoten</td>
+                <td>@x.GioLam</td>
+
+                <td>
+                    <input class="form-control thuong"
+                           value="@x.Thuong"
+                           @(daTT ? "disabled" : "")
+                           data-manv="@x.Manv"
+                           data-thang="@x.Thang"
+                           data-nam="@x.Nam"
+                           data-gio="@x.GioLam"
+                           data-luongcb="@x.LuongCoBan"
+                           data-luonggio="@x.LuongTheoGio" />
+                </td>
+
+                <td>
+                    <input class="form-control phucap"
+                           value="@x.PhuCap"
+                           @(daTT ? "disabled" : "") />
+                </td>
+
+                <td>
+                    <input class="form-control phat"
+                           value="@x.Phat"
+                           @(daTT ? "disabled" : "") />
+                </td>
+
+                <td>@x.TongLuong.ToString("N0")</td>
+
+                <td>@x.TrangThai</td>
+
+                <td>
+                    @if (!daTT)
+                    {
+                        <button class="btn btn-primary btn-sm save">
+                            Lưu
+                        </button>
+
+                        @*<button class="btn btn-info btn-sm recalc"
+                        data-manv="@x.Manv"
+                        data-thang="@x.Thang"
+                        data-nam="@x.Nam">
+                        Tính lại
+                        </button>*@
+
+                        <button class="btn btn-success btn-sm mark-paid"
+                                data-manv="@x.Manv"
+                                data-thang="@x.Thang"
+                                data-nam="@x.Nam">
+                            Đã TT
+                        </button>
+
+                        <a class="btn btn-warning btn-sm"
+                           href="@Url.Action("IncreaseSalary","Payroll", new { manv = x.Manv })">
+                            Tăng lương
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+document.querySelectorAll('.mark-paid').forEach(btn => {
+    btn.onclick = function () {
+
+        if (!confirm('Xác nhận đã thanh toán lương?')) return;
+
+        fetch('@Url.Action("MarkAsPaid","Payroll")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body:
+                'manv=' + btn.dataset.manv +
+                '&thang=' + btn.dataset.thang +
+                '&nam=' + btn.dataset.nam
+        })
+        .then(r => r.json())
+        .then(d => {
+            if (d.success) {
+                alert('Đã thanh toán lương!');
+                location.reload();
+            } else {
+                alert('Không tìm thấy bảng lương!');
+            }
+        });
+    };
+});
+
+document.querySelectorAll('.save').forEach(btn => {
+    btn.onclick = function () {
+        let row = btn.closest('tr');
+
+        let thuong = row.querySelector('.thuong').value;
+        let phucap = row.querySelector('.phucap').value;
+        let phat = row.querySelector('.phat').value;
+
+        let input = row.querySelector('.thuong');
+
+        fetch('@Url.Action("UpdateBonus","Payroll")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body:
+                'Manv=' + input.dataset.manv +
+                '&Thang=' + input.dataset.thang +
+                '&Nam=' + input.dataset.nam +
+                '&GioLam=' + input.dataset.gio +
+                '&LuongCoBan=' + input.dataset.luongcb +
+                '&LuongTheoGio=' + input.dataset.luonggio +
+                '&Thuong=' + thuong +
+                '&PhuCap=' + phucap +
+                '&Phat=' + phat
+        })
+        .then(r => r.json())
+        .then(d => {
+            if (d.success) {
+                alert('Đã lưu!');
+                location.reload();
+            }
+        });
+    };
+});
+</script>

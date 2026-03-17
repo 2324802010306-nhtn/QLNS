@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewBag.Title = "RegisterFace";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>RegisterFace</h2>
+
+<video id="video" width="400" autoplay></video>
+
+<button onclick="capture()">Chụp ảnh</button>
+
+<canvas id="canvas" style="display:none"></canvas>
+
+<form method="post" action="/NhanVien/SaveFace">
+    <input type="hidden" name="faceImage" id="faceImage" />
+    <button type="submit">Lưu khuôn mặt</button>
+</form>
+
+<script>
+
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream=>{
+document.getElementById("video").srcObject = stream;
+});
+
+function capture(){
+
+let video=document.getElementById("video");
+let canvas=document.getElementById("canvas");
+
+canvas.width=video.videoWidth;
+canvas.height=video.videoHeight;
+
+let ctx=canvas.getContext("2d");
+ctx.drawImage(video,0,0);
+
+let img=canvas.toDataURL("image/png");
+
+document.getElementById("faceImage").value=img;
+
+}
+
+</script>

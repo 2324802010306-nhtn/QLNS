@@ -1,0 +1,2131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ql_nhanvienModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Attendance">
+          <Key>
+            <PropertyRef Name="AttId" />
+          </Key>
+          <Property Name="AttId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmpId" Type="int" Nullable="false" />
+          <Property Name="CheckType" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="CheckTime" Type="datetime" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="baocao_congviec">
+          <Key>
+            <PropertyRef Name="mabaocao" />
+          </Key>
+          <Property Name="mabaocao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="macv" Type="int" Nullable="false" />
+          <Property Name="manv" Type="int" Nullable="false" />
+          <Property Name="tieude" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="noidung" Type="nvarchar(max)" />
+          <Property Name="ngaybaocao" Type="datetime" />
+          <Property Name="trangthai" Type="nvarchar" MaxLength="30" />
+          <Property Name="danhgia" Type="nvarchar" MaxLength="100" />
+          <Property Name="diem_danhgia" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="nhanxet" Type="nvarchar(max)" />
+          <Property Name="nguoidaidanhgia" Type="int" />
+          <Property Name="ngaydanhgia" Type="datetime" />
+        </EntityType>
+        <EntityType Name="baocao_taptin">
+          <Key>
+            <PropertyRef Name="mataptin" />
+          </Key>
+          <Property Name="mataptin" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="mabaocao" Type="int" Nullable="false" />
+          <Property Name="duongdan" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="loai" Type="nvarchar" MaxLength="20" />
+          <Property Name="ngaytai" Type="datetime" />
+          <Property Name="ghichu" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="chitietluong">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Manv" Type="int" Nullable="false" />
+          <Property Name="Thang" Type="int" Nullable="false" />
+          <Property Name="Nam" Type="int" Nullable="false" />
+          <Property Name="GioLam" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="LuongCoBan" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LuongTheoGio" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PhuCap" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Thuong" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Phat" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TongLuong" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="chucvu">
+          <Key>
+            <PropertyRef Name="machucvu" />
+          </Key>
+          <Property Name="machucvu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tenchucvu" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="phucap_cv" Type="decimal" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityType Name="congviec">
+          <Key>
+            <PropertyRef Name="macv" />
+          </Key>
+          <Property Name="macv" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="malv" Type="int" Nullable="false" />
+          <Property Name="tieude" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="mota" Type="text" />
+          <Property Name="thoigian_bd" Type="datetime" Nullable="false" />
+          <Property Name="thoigian_kt" Type="datetime" Nullable="false" />
+          <Property Name="mucdo_uutien" Type="nvarchar" MaxLength="30" />
+          <Property Name="trangthai" Type="nvarchar" MaxLength="30" />
+          <Property Name="nguoigiao" Type="int" />
+          <Property Name="tiendo" Type="tinyint" />
+          <Property Name="loaicv" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="dangnhap">
+          <Key>
+            <PropertyRef Name="madangnhap" />
+          </Key>
+          <Property Name="madangnhap" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tendangnhap" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="matkhauHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="tennguoidung" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="sdt" Type="nvarchar" MaxLength="20" />
+          <Property Name="diachi" Type="nvarchar" MaxLength="255" />
+          <Property Name="ngaytao" Type="datetime" />
+          <Property Name="ngaysua" Type="datetime" />
+          <Property Name="mavt" Type="int" Nullable="false" />
+          <Property Name="failedCount" Type="int" />
+          <Property Name="lockUntil" Type="datetime" />
+          <Property Name="lastFailedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="duan">
+          <Key>
+            <PropertyRef Name="mada" />
+          </Key>
+          <Property Name="mada" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tenduan" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="mota" Type="nvarchar(max)" />
+          <Property Name="ngaybatdau" Type="date" Nullable="false" />
+          <Property Name="ngaydukienhoanthanh" Type="date" />
+          <Property Name="trangthai" Type="nvarchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="lichca">
+          <Key>
+            <PropertyRef Name="malichca" />
+          </Key>
+          <Property Name="malichca" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="manv" Type="int" Nullable="false" />
+          <Property Name="ngay" Type="date" Nullable="false" />
+          <Property Name="giobd" Type="time" Precision="7" Nullable="false" />
+          <Property Name="giokt" Type="time" Precision="7" Nullable="false" />
+          <Property Name="macv" Type="int" />
+        </EntityType>
+        <EntityType Name="lichlamviec">
+          <Key>
+            <PropertyRef Name="malv" />
+          </Key>
+          <Property Name="malv" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="manv" Type="int" />
+          <Property Name="mada" Type="int" />
+          <Property Name="tieude" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="loai" Type="nvarchar" MaxLength="20" />
+          <Property Name="ngaybatdau" Type="date" Nullable="false" />
+          <Property Name="ngayketthuc" Type="date" Nullable="false" />
+          <Property Name="ghichu" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="lichsu_danhgia">
+          <Key>
+            <PropertyRef Name="malichsu" />
+          </Key>
+          <Property Name="malichsu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="mabaocao" Type="int" Nullable="false" />
+          <Property Name="nguoidaidanhgia" Type="int" Nullable="false" />
+          <Property Name="danhgia_cu" Type="nvarchar" MaxLength="255" />
+          <Property Name="diem_cu" Type="float" />
+          <Property Name="nhanxet_cu" Type="nvarchar(max)" />
+          <Property Name="ngaydanhgia_cu" Type="datetime" />
+          <Property Name="thoigian_ghi" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LichSuTangLuong">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Manv" Type="int" Nullable="false" />
+          <Property Name="LuongCu" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LuongMoi" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LyDo" Type="nvarchar" MaxLength="255" />
+          <Property Name="NgayApDung" Type="date" />
+          <Property Name="NgayTao" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LoginFailLogs">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="madangnhap" Type="int" />
+          <Property Name="Username" Type="nvarchar" MaxLength="100" />
+          <Property Name="IpAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="UserAgent" Type="nvarchar" MaxLength="300" />
+          <Property Name="Reason" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="nhacnho">
+          <Key>
+            <PropertyRef Name="manhacnho" />
+          </Key>
+          <Property Name="manhacnho" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="macv" Type="int" Nullable="false" />
+          <Property Name="thoigiannhac" Type="datetime" Nullable="false" />
+          <Property Name="hinhthuc" Type="nvarchar" MaxLength="20" />
+          <Property Name="isSent" Type="bit" />
+        </EntityType>
+        <EntityType Name="nhanvien">
+          <Key>
+            <PropertyRef Name="manv" />
+          </Key>
+          <Property Name="manv" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="madangnhap" Type="int" Nullable="false" />
+          <Property Name="hoten" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ngaysinh" Type="date" />
+          <Property Name="sdt" Type="nvarchar" MaxLength="20" />
+          <Property Name="gioitinh" Type="nvarchar" MaxLength="10" />
+          <Property Name="diachi" Type="nvarchar" MaxLength="255" />
+          <Property Name="ngayvaolam" Type="date" />
+          <Property Name="email" Type="nvarchar" MaxLength="100" />
+          <Property Name="tenchucvu" Type="int" Nullable="false" />
+          <Property Name="trangthai" Type="nvarchar" MaxLength="20" />
+          <Property Name="maphong" Type="int" />
+          <Property Name="MaChamCong" Type="nvarchar" MaxLength="20" />
+          <Property Name="MaQR" Type="nvarchar" MaxLength="50" />
+          <Property Name="face_data" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="NhanVienLuong">
+          <Key>
+            <PropertyRef Name="Manv" />
+          </Key>
+          <Property Name="Manv" Type="int" Nullable="false" />
+          <Property Name="LuongCoBan" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="LuongTheoGio" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PhanCong">
+          <Key>
+            <PropertyRef Name="maphancong" />
+          </Key>
+          <Property Name="maphancong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="macv" Type="int" Nullable="false" />
+          <Property Name="manv" Type="int" Nullable="false" />
+          <Property Name="ngaygiao" Type="date" />
+        </EntityType>
+        <EntityType Name="phongban">
+          <Key>
+            <PropertyRef Name="maphong" />
+          </Key>
+          <Property Name="maphong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tenphong" Type="nvarchar" MaxLength="100" />
+          <Property Name="mota" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="quenmk">
+          <Key>
+            <PropertyRef Name="tokenid" />
+          </Key>
+          <Property Name="tokenid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="madangnhap" Type="int" Nullable="false" />
+          <Property Name="token" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="expirytime" Type="datetime" Nullable="false" />
+          <Property Name="isused" Type="bit" />
+        </EntityType>
+        <EntityType Name="thamgia_duan">
+          <Key>
+            <PropertyRef Name="manv" />
+            <PropertyRef Name="mada" />
+          </Key>
+          <Property Name="manv" Type="int" Nullable="false" />
+          <Property Name="mada" Type="int" Nullable="false" />
+          <Property Name="vaitro" Type="nvarchar" MaxLength="100" />
+          <Property Name="ngaythamgia" Type="date" />
+        </EntityType>
+        <EntityType Name="thongbao">
+          <Key>
+            <PropertyRef Name="mathongbao" />
+          </Key>
+          <Property Name="mathongbao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nguoinhan" Type="int" Nullable="false" />
+          <Property Name="nguoi_gui" Type="int" />
+          <Property Name="loaithongbao" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="tieude" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="noidung" Type="nvarchar(max)" />
+          <Property Name="lienket" Type="nvarchar" MaxLength="255" />
+          <Property Name="ngaygui" Type="datetime" />
+          <Property Name="thoigiantao" Type="datetime" />
+          <Property Name="daxem" Type="bit" />
+        </EntityType>
+        <EntityType Name="TimeLog">
+          <Key>
+            <PropertyRef Name="matimelog" />
+          </Key>
+          <Property Name="matimelog" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="manv" Type="int" Nullable="false" />
+          <Property Name="macv" Type="int" Nullable="false" />
+          <Property Name="batdau" Type="datetime" Nullable="false" />
+          <Property Name="ketthuc" Type="datetime" Nullable="false" />
+          <Property Name="tongtg" Type="int" StoreGeneratedPattern="Computed" />
+          <Property Name="ghichu" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="vaitro">
+          <Key>
+            <PropertyRef Name="mavt" />
+          </Key>
+          <Property Name="mavt" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tenvaitro" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="mota" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'qlynhanvien123.dbo.v_ChiTietCongViec' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="v_ChiTietCongViec">
+          <Key>
+            <PropertyRef Name="macv" />
+            <PropertyRef Name="tieude" />
+            <PropertyRef Name="thoigian_bd" />
+            <PropertyRef Name="thoigian_kt" />
+          </Key>
+          <Property Name="macv" Type="int" Nullable="false" />
+          <Property Name="tieude" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="mota" Type="text" />
+          <Property Name="mucdo_uutien" Type="nvarchar" MaxLength="30" />
+          <Property Name="trangthai" Type="nvarchar" MaxLength="30" />
+          <Property Name="tiendo" Type="tinyint" />
+          <Property Name="thoigian_bd" Type="datetime" Nullable="false" />
+          <Property Name="thoigian_kt" Type="datetime" Nullable="false" />
+          <Property Name="loaicv" Type="nvarchar" MaxLength="10" />
+          <Property Name="ma_nguoi_giao" Type="int" />
+          <Property Name="ten_nguoi_giao" Type="nvarchar" MaxLength="100" />
+          <Property Name="tendangnhap_nguoi_giao" Type="nvarchar" MaxLength="50" />
+          <Property Name="ma_nguoi_nhan" Type="int" />
+          <Property Name="ten_nguoi_nhan" Type="nvarchar" MaxLength="100" />
+          <Property Name="tendangnhap_nguoi_nhan" Type="nvarchar" MaxLength="50" />
+          <Property Name="ngaygiao" Type="date" />
+          <Property Name="malv" Type="int" />
+          <Property Name="tieude_lichlamviec" Type="nvarchar" MaxLength="200" />
+          <Property Name="ngaybatdau" Type="date" />
+          <Property Name="ngayketthuc" Type="date" />
+          <Property Name="tenduan" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <Association Name="FK__Attendanc__EmpId__2DE6D218">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="Attendance" Type="Self.Attendance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="Attendance">
+              <PropertyRef Name="EmpId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_co__nguoi__3F115E1A">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1" />
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="baocao_congviec">
+              <PropertyRef Name="nguoidaidanhgia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_con__macv__3D2915A8">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="baocao_congviec">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_con__manv__3E1D39E1">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="baocao_congviec">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_ta__mabao__44CA3770">
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="baocao_taptin" Type="Self.baocao_taptin" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="baocao_congviec">
+              <PropertyRef Name="mabaocao" />
+            </Principal>
+            <Dependent Role="baocao_taptin">
+              <PropertyRef Name="mabaocao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__congviec__malv__0D7A0286">
+          <End Role="lichlamviec" Type="Self.lichlamviec" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="congviec" Type="Self.congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="lichlamviec">
+              <PropertyRef Name="malv" />
+            </Principal>
+            <Dependent Role="congviec">
+              <PropertyRef Name="malv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__congviec__nguoig__0E6E26BF">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1" />
+          <End Role="congviec" Type="Self.congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="congviec">
+              <PropertyRef Name="nguoigiao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__dangnhap__mavt__619B8048">
+          <End Role="vaitro" Type="Self.vaitro" Multiplicity="1" />
+          <End Role="dangnhap" Type="Self.dangnhap" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vaitro">
+              <PropertyRef Name="mavt" />
+            </Principal>
+            <Dependent Role="dangnhap">
+              <PropertyRef Name="mavt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichca__macv__2B0A656D">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="0..1" />
+          <End Role="lichca" Type="Self.lichca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="lichca">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichca__manv__2A164134">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="lichca" Type="Self.lichca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="lichca">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichlamvie__mada__02084FDA">
+          <End Role="duan" Type="Self.duan" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="lichlamviec" Type="Self.lichlamviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="duan">
+              <PropertyRef Name="mada" />
+            </Principal>
+            <Dependent Role="lichlamviec">
+              <PropertyRef Name="mada" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichlamvie__manv__01142BA1">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="lichlamviec" Type="Self.lichlamviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="lichlamviec">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichsu_da__mabao__489AC854">
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="1" />
+          <End Role="lichsu_danhgia" Type="Self.lichsu_danhgia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="baocao_congviec">
+              <PropertyRef Name="mabaocao" />
+            </Principal>
+            <Dependent Role="lichsu_danhgia">
+              <PropertyRef Name="mabaocao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichsu_da__nguoi__498EEC8D">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="lichsu_danhgia" Type="Self.lichsu_danhgia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="lichsu_danhgia">
+              <PropertyRef Name="nguoidaidanhgia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuTan__NgayT__634EBE90">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="LichSuTangLuong" Type="Self.LichSuTangLuong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="LichSuTangLuong">
+              <PropertyRef Name="Manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhacnho__macv__208CD6FA">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1" />
+          <End Role="nhacnho" Type="Self.nhacnho" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="nhacnho">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhanvien__madang__6FE99F9F">
+          <End Role="dangnhap" Type="Self.dangnhap" Multiplicity="1" />
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="dangnhap">
+              <PropertyRef Name="madangnhap" />
+            </Principal>
+            <Dependent Role="nhanvien">
+              <PropertyRef Name="madangnhap" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhanvien__maphon__71D1E811">
+          <End Role="phongban" Type="Self.phongban" Multiplicity="0..1" />
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="phongban">
+              <PropertyRef Name="maphong" />
+            </Principal>
+            <Dependent Role="nhanvien">
+              <PropertyRef Name="maphong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhanvien__tenchu__70DDC3D8">
+          <End Role="chucvu" Type="Self.chucvu" Multiplicity="1" />
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="chucvu">
+              <PropertyRef Name="machucvu" />
+            </Principal>
+            <Dependent Role="nhanvien">
+              <PropertyRef Name="tenchucvu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PhanCong__macv__1332DBDC">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1" />
+          <End Role="PhanCong" Type="Self.PhanCong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="PhanCong">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PhanCong__manv__14270015">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="PhanCong" Type="Self.PhanCong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="PhanCong">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__quenmk__madangnh__66603565">
+          <End Role="dangnhap" Type="Self.dangnhap" Multiplicity="1" />
+          <End Role="quenmk" Type="Self.quenmk" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="dangnhap">
+              <PropertyRef Name="madangnhap" />
+            </Principal>
+            <Dependent Role="quenmk">
+              <PropertyRef Name="madangnhap" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thamgia_du__mada__7C4F7684">
+          <End Role="duan" Type="Self.duan" Multiplicity="1" />
+          <End Role="thamgia_duan" Type="Self.thamgia_duan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="duan">
+              <PropertyRef Name="mada" />
+            </Principal>
+            <Dependent Role="thamgia_duan">
+              <PropertyRef Name="mada" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thamgia_du__manv__7B5B524B">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="thamgia_duan" Type="Self.thamgia_duan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="thamgia_duan">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thongbao__nguoi___367C1819">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1" />
+          <End Role="thongbao" Type="Self.thongbao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="thongbao">
+              <PropertyRef Name="nguoi_gui" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thongbao__nguoin__3587F3E0">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="thongbao" Type="Self.thongbao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="thongbao">
+              <PropertyRef Name="nguoinhan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TimeLog__macv__2645B050">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1" />
+          <End Role="TimeLog" Type="Self.TimeLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="TimeLog">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TimeLog__manv__25518C17">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="TimeLog" Type="Self.TimeLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="TimeLog">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietLuong_NhanVien">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="chitietluong" Type="Self.chitietluong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="chitietluong">
+              <PropertyRef Name="Manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NhanVienLuong_NhanVien">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="NhanVienLuong" Type="Self.NhanVienLuong" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="NhanVienLuong">
+              <PropertyRef Name="Manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="sp_DanhGiaBaoCao" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MaBaoCao" Type="int" Mode="In" />
+          <Parameter Name="MaQuanLy" Type="int" Mode="In" />
+          <Parameter Name="DanhGia" Type="nvarchar" Mode="In" />
+          <Parameter Name="DiemDanhGia" Type="float" Mode="In" />
+          <Parameter Name="NhanXet" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_TinhLuongChiTiet" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Thang" Type="int" Mode="In" />
+          <Parameter Name="Nam" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="ql_nhanvienModelStoreContainer">
+          <EntitySet Name="Attendance" EntityType="Self.Attendance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="baocao_congviec" EntityType="Self.baocao_congviec" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="baocao_taptin" EntityType="Self.baocao_taptin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="chitietluong" EntityType="Self.chitietluong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="chucvu" EntityType="Self.chucvu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="congviec" EntityType="Self.congviec" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="dangnhap" EntityType="Self.dangnhap" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="duan" EntityType="Self.duan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="lichca" EntityType="Self.lichca" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="lichlamviec" EntityType="Self.lichlamviec" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="lichsu_danhgia" EntityType="Self.lichsu_danhgia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LichSuTangLuong" EntityType="Self.LichSuTangLuong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoginFailLogs" EntityType="Self.LoginFailLogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="nhacnho" EntityType="Self.nhacnho" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="nhanvien" EntityType="Self.nhanvien" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NhanVienLuong" EntityType="Self.NhanVienLuong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PhanCong" EntityType="Self.PhanCong" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="phongban" EntityType="Self.phongban" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="quenmk" EntityType="Self.quenmk" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="thamgia_duan" EntityType="Self.thamgia_duan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="thongbao" EntityType="Self.thongbao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TimeLog" EntityType="Self.TimeLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vaitro" EntityType="Self.vaitro" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="v_ChiTietCongViec" EntityType="Self.v_ChiTietCongViec" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [v_ChiTietCongViec].[macv] AS [macv], 
+    [v_ChiTietCongViec].[tieude] AS [tieude], 
+    [v_ChiTietCongViec].[mota] AS [mota], 
+    [v_ChiTietCongViec].[mucdo_uutien] AS [mucdo_uutien], 
+    [v_ChiTietCongViec].[trangthai] AS [trangthai], 
+    [v_ChiTietCongViec].[tiendo] AS [tiendo], 
+    [v_ChiTietCongViec].[thoigian_bd] AS [thoigian_bd], 
+    [v_ChiTietCongViec].[thoigian_kt] AS [thoigian_kt], 
+    [v_ChiTietCongViec].[loaicv] AS [loaicv], 
+    [v_ChiTietCongViec].[ma_nguoi_giao] AS [ma_nguoi_giao], 
+    [v_ChiTietCongViec].[ten_nguoi_giao] AS [ten_nguoi_giao], 
+    [v_ChiTietCongViec].[tendangnhap_nguoi_giao] AS [tendangnhap_nguoi_giao], 
+    [v_ChiTietCongViec].[ma_nguoi_nhan] AS [ma_nguoi_nhan], 
+    [v_ChiTietCongViec].[ten_nguoi_nhan] AS [ten_nguoi_nhan], 
+    [v_ChiTietCongViec].[tendangnhap_nguoi_nhan] AS [tendangnhap_nguoi_nhan], 
+    [v_ChiTietCongViec].[ngaygiao] AS [ngaygiao], 
+    [v_ChiTietCongViec].[malv] AS [malv], 
+    [v_ChiTietCongViec].[tieude_lichlamviec] AS [tieude_lichlamviec], 
+    [v_ChiTietCongViec].[ngaybatdau] AS [ngaybatdau], 
+    [v_ChiTietCongViec].[ngayketthuc] AS [ngayketthuc], 
+    [v_ChiTietCongViec].[tenduan] AS [tenduan]
+    FROM [dbo].[v_ChiTietCongViec] AS [v_ChiTietCongViec]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK__Attendanc__EmpId__2DE6D218" Association="Self.FK__Attendanc__EmpId__2DE6D218">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="Attendance" EntitySet="Attendance" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_co__nguoi__3F115E1A" Association="Self.FK__baocao_co__nguoi__3F115E1A">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_con__macv__3D2915A8" Association="Self.FK__baocao_con__macv__3D2915A8">
+            <End Role="congviec" EntitySet="congviec" />
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_con__manv__3E1D39E1" Association="Self.FK__baocao_con__manv__3E1D39E1">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_ta__mabao__44CA3770" Association="Self.FK__baocao_ta__mabao__44CA3770">
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+            <End Role="baocao_taptin" EntitySet="baocao_taptin" />
+          </AssociationSet>
+          <AssociationSet Name="FK__congviec__malv__0D7A0286" Association="Self.FK__congviec__malv__0D7A0286">
+            <End Role="lichlamviec" EntitySet="lichlamviec" />
+            <End Role="congviec" EntitySet="congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__congviec__nguoig__0E6E26BF" Association="Self.FK__congviec__nguoig__0E6E26BF">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="congviec" EntitySet="congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__dangnhap__mavt__619B8048" Association="Self.FK__dangnhap__mavt__619B8048">
+            <End Role="vaitro" EntitySet="vaitro" />
+            <End Role="dangnhap" EntitySet="dangnhap" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichca__macv__2B0A656D" Association="Self.FK__lichca__macv__2B0A656D">
+            <End Role="congviec" EntitySet="congviec" />
+            <End Role="lichca" EntitySet="lichca" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichca__manv__2A164134" Association="Self.FK__lichca__manv__2A164134">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="lichca" EntitySet="lichca" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichlamvie__mada__02084FDA" Association="Self.FK__lichlamvie__mada__02084FDA">
+            <End Role="duan" EntitySet="duan" />
+            <End Role="lichlamviec" EntitySet="lichlamviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichlamvie__manv__01142BA1" Association="Self.FK__lichlamvie__manv__01142BA1">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="lichlamviec" EntitySet="lichlamviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichsu_da__mabao__489AC854" Association="Self.FK__lichsu_da__mabao__489AC854">
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+            <End Role="lichsu_danhgia" EntitySet="lichsu_danhgia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichsu_da__nguoi__498EEC8D" Association="Self.FK__lichsu_da__nguoi__498EEC8D">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="lichsu_danhgia" EntitySet="lichsu_danhgia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuTan__NgayT__634EBE90" Association="Self.FK__LichSuTan__NgayT__634EBE90">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="LichSuTangLuong" EntitySet="LichSuTangLuong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhacnho__macv__208CD6FA" Association="Self.FK__nhacnho__macv__208CD6FA">
+            <End Role="congviec" EntitySet="congviec" />
+            <End Role="nhacnho" EntitySet="nhacnho" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhanvien__madang__6FE99F9F" Association="Self.FK__nhanvien__madang__6FE99F9F">
+            <End Role="dangnhap" EntitySet="dangnhap" />
+            <End Role="nhanvien" EntitySet="nhanvien" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhanvien__maphon__71D1E811" Association="Self.FK__nhanvien__maphon__71D1E811">
+            <End Role="phongban" EntitySet="phongban" />
+            <End Role="nhanvien" EntitySet="nhanvien" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhanvien__tenchu__70DDC3D8" Association="Self.FK__nhanvien__tenchu__70DDC3D8">
+            <End Role="chucvu" EntitySet="chucvu" />
+            <End Role="nhanvien" EntitySet="nhanvien" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PhanCong__macv__1332DBDC" Association="Self.FK__PhanCong__macv__1332DBDC">
+            <End Role="congviec" EntitySet="congviec" />
+            <End Role="PhanCong" EntitySet="PhanCong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PhanCong__manv__14270015" Association="Self.FK__PhanCong__manv__14270015">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="PhanCong" EntitySet="PhanCong" />
+          </AssociationSet>
+          <AssociationSet Name="FK__quenmk__madangnh__66603565" Association="Self.FK__quenmk__madangnh__66603565">
+            <End Role="dangnhap" EntitySet="dangnhap" />
+            <End Role="quenmk" EntitySet="quenmk" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thamgia_du__mada__7C4F7684" Association="Self.FK__thamgia_du__mada__7C4F7684">
+            <End Role="duan" EntitySet="duan" />
+            <End Role="thamgia_duan" EntitySet="thamgia_duan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thamgia_du__manv__7B5B524B" Association="Self.FK__thamgia_du__manv__7B5B524B">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="thamgia_duan" EntitySet="thamgia_duan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thongbao__nguoi___367C1819" Association="Self.FK__thongbao__nguoi___367C1819">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="thongbao" EntitySet="thongbao" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thongbao__nguoin__3587F3E0" Association="Self.FK__thongbao__nguoin__3587F3E0">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="thongbao" EntitySet="thongbao" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TimeLog__macv__2645B050" Association="Self.FK__TimeLog__macv__2645B050">
+            <End Role="congviec" EntitySet="congviec" />
+            <End Role="TimeLog" EntitySet="TimeLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TimeLog__manv__25518C17" Association="Self.FK__TimeLog__manv__25518C17">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="TimeLog" EntitySet="TimeLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietLuong_NhanVien" Association="Self.FK_ChiTietLuong_NhanVien">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="chitietluong" EntitySet="chitietluong" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NhanVienLuong_NhanVien" Association="Self.FK_NhanVienLuong_NhanVien">
+            <End Role="nhanvien" EntitySet="nhanvien" />
+            <End Role="NhanVienLuong" EntitySet="NhanVienLuong" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ql_nhanvienModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Attendance">
+          <Key>
+            <PropertyRef Name="AttId" />
+          </Key>
+          <Property Name="AttId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmpId" Type="Int32" Nullable="false" />
+          <Property Name="CheckType" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CheckTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Note" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__Attendanc__EmpId__2DE6D218" FromRole="Attendance" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="baocao_congviec">
+          <Key>
+            <PropertyRef Name="mabaocao" />
+          </Key>
+          <Property Name="mabaocao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="macv" Type="Int32" Nullable="false" />
+          <Property Name="manv" Type="Int32" Nullable="false" />
+          <Property Name="tieude" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="noidung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ngaybaocao" Type="DateTime" Precision="3" />
+          <Property Name="trangthai" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="danhgia" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="diem_danhgia" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="nhanxet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="nguoidaidanhgia" Type="Int32" />
+          <Property Name="ngaydanhgia" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__baocao_co__nguoi__3F115E1A" FromRole="baocao_congviec" ToRole="nhanvien" />
+          <NavigationProperty Name="congviec" Relationship="Self.FK__baocao_con__macv__3D2915A8" FromRole="baocao_congviec" ToRole="congviec" />
+          <NavigationProperty Name="nhanvien1" Relationship="Self.FK__baocao_con__manv__3E1D39E1" FromRole="baocao_congviec" ToRole="nhanvien" />
+          <NavigationProperty Name="baocao_taptin" Relationship="Self.FK__baocao_ta__mabao__44CA3770" FromRole="baocao_congviec" ToRole="baocao_taptin" />
+          <NavigationProperty Name="lichsu_danhgia" Relationship="Self.FK__lichsu_da__mabao__489AC854" FromRole="baocao_congviec" ToRole="lichsu_danhgia" />
+        </EntityType>
+        <EntityType Name="baocao_taptin">
+          <Key>
+            <PropertyRef Name="mataptin" />
+          </Key>
+          <Property Name="mataptin" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="mabaocao" Type="Int32" Nullable="false" />
+          <Property Name="duongdan" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="loai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ngaytai" Type="DateTime" Precision="3" />
+          <Property Name="ghichu" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="baocao_congviec" Relationship="Self.FK__baocao_ta__mabao__44CA3770" FromRole="baocao_taptin" ToRole="baocao_congviec" />
+        </EntityType>
+        <EntityType Name="chitietluong">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Manv" Type="Int32" Nullable="false" />
+          <Property Name="Thang" Type="Int32" Nullable="false" />
+          <Property Name="Nam" Type="Int32" Nullable="false" />
+          <Property Name="GioLam" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="LuongCoBan" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LuongTheoGio" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PhuCap" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Thuong" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Phat" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TongLuong" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TrangThai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="nhanvien" Relationship="ql_nhanvienModel.FK_ChiTietLuong_NhanVien" FromRole="chitietluong" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="chucvu">
+          <Key>
+            <PropertyRef Name="machucvu" />
+          </Key>
+          <Property Name="machucvu" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tenchucvu" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phucap_cv" Type="Decimal" Precision="12" Scale="2" />
+          <NavigationProperty Name="nhanviens" Relationship="Self.FK__nhanvien__tenchu__70DDC3D8" FromRole="chucvu" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="congviec">
+          <Key>
+            <PropertyRef Name="macv" />
+          </Key>
+          <Property Name="macv" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="malv" Type="Int32" Nullable="false" />
+          <Property Name="tieude" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="mota" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="thoigian_bd" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="thoigian_kt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="mucdo_uutien" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="trangthai" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="nguoigiao" Type="Int32" />
+          <Property Name="tiendo" Type="Byte" />
+          <Property Name="loaicv" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="baocao_congviec" Relationship="Self.FK__baocao_con__macv__3D2915A8" FromRole="congviec" ToRole="baocao_congviec" />
+          <NavigationProperty Name="lichlamviec" Relationship="Self.FK__congviec__malv__0D7A0286" FromRole="congviec" ToRole="lichlamviec" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__congviec__nguoig__0E6E26BF" FromRole="congviec" ToRole="nhanvien" />
+          <NavigationProperty Name="lichcas" Relationship="Self.FK__lichca__macv__2B0A656D" FromRole="congviec" ToRole="lichca" />
+          <NavigationProperty Name="nhacnhoes" Relationship="Self.FK__nhacnho__macv__208CD6FA" FromRole="congviec" ToRole="nhacnho" />
+          <NavigationProperty Name="PhanCongs" Relationship="Self.FK__PhanCong__macv__1332DBDC" FromRole="congviec" ToRole="PhanCong" />
+          <NavigationProperty Name="TimeLogs" Relationship="Self.FK__TimeLog__macv__2645B050" FromRole="congviec" ToRole="TimeLog" />
+        </EntityType>
+        <EntityType Name="dangnhap">
+          <Key>
+            <PropertyRef Name="madangnhap" />
+          </Key>
+          <Property Name="madangnhap" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tendangnhap" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="matkhauHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="tennguoidung" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="sdt" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="diachi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ngaytao" Type="DateTime" Precision="3" />
+          <Property Name="ngaysua" Type="DateTime" Precision="3" />
+          <Property Name="mavt" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="vaitro" Relationship="Self.FK__dangnhap__mavt__619B8048" FromRole="dangnhap" ToRole="vaitro" />
+          <NavigationProperty Name="nhanviens" Relationship="Self.FK__nhanvien__madang__6FE99F9F" FromRole="dangnhap" ToRole="nhanvien" />
+          <NavigationProperty Name="quenmks" Relationship="Self.FK__quenmk__madangnh__66603565" FromRole="dangnhap" ToRole="quenmk" />
+          <Property Name="failedCount" Type="Int32" />
+          <Property Name="lockUntil" Type="DateTime" Precision="3" />
+          <Property Name="lastFailedAt" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="duan">
+          <Key>
+            <PropertyRef Name="mada" />
+          </Key>
+          <Property Name="mada" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tenduan" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="mota" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ngaybatdau" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ngaydukienhoanthanh" Type="DateTime" Precision="0" />
+          <Property Name="trangthai" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="lichlamviecs" Relationship="Self.FK__lichlamvie__mada__02084FDA" FromRole="duan" ToRole="lichlamviec" />
+          <NavigationProperty Name="thamgia_duan" Relationship="Self.FK__thamgia_du__mada__7C4F7684" FromRole="duan" ToRole="thamgia_duan" />
+        </EntityType>
+        <EntityType Name="lichca">
+          <Key>
+            <PropertyRef Name="malichca" />
+          </Key>
+          <Property Name="malichca" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="manv" Type="Int32" Nullable="false" />
+          <Property Name="ngay" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="giobd" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="giokt" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="macv" Type="Int32" />
+          <NavigationProperty Name="congviec" Relationship="Self.FK__lichca__macv__2B0A656D" FromRole="lichca" ToRole="congviec" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__lichca__manv__2A164134" FromRole="lichca" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="lichlamviec">
+          <Key>
+            <PropertyRef Name="malv" />
+          </Key>
+          <Property Name="malv" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="manv" Type="Int32" />
+          <Property Name="mada" Type="Int32" />
+          <Property Name="tieude" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="loai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ngaybatdau" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ngayketthuc" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ghichu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="congviecs" Relationship="Self.FK__congviec__malv__0D7A0286" FromRole="lichlamviec" ToRole="congviec" />
+          <NavigationProperty Name="duan" Relationship="Self.FK__lichlamvie__mada__02084FDA" FromRole="lichlamviec" ToRole="duan" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__lichlamvie__manv__01142BA1" FromRole="lichlamviec" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="lichsu_danhgia">
+          <Key>
+            <PropertyRef Name="malichsu" />
+          </Key>
+          <Property Name="malichsu" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="mabaocao" Type="Int32" Nullable="false" />
+          <Property Name="nguoidaidanhgia" Type="Int32" Nullable="false" />
+          <Property Name="danhgia_cu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="diem_cu" Type="Double" />
+          <Property Name="nhanxet_cu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ngaydanhgia_cu" Type="DateTime" Precision="3" />
+          <Property Name="thoigian_ghi" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="baocao_congviec" Relationship="Self.FK__lichsu_da__mabao__489AC854" FromRole="lichsu_danhgia" ToRole="baocao_congviec" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__lichsu_da__nguoi__498EEC8D" FromRole="lichsu_danhgia" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="nhacnho">
+          <Key>
+            <PropertyRef Name="manhacnho" />
+          </Key>
+          <Property Name="manhacnho" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="macv" Type="Int32" Nullable="false" />
+          <Property Name="thoigiannhac" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="hinhthuc" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="isSent" Type="Boolean" />
+          <NavigationProperty Name="congviec" Relationship="Self.FK__nhacnho__macv__208CD6FA" FromRole="nhacnho" ToRole="congviec" />
+        </EntityType>
+        <EntityType Name="nhanvien">
+          <Key>
+            <PropertyRef Name="manv" />
+          </Key>
+          <Property Name="manv" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="madangnhap" Type="Int32" Nullable="false" />
+          <Property Name="hoten" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ngaysinh" Type="DateTime" Precision="0" />
+          <Property Name="sdt" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="gioitinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="diachi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ngayvaolam" Type="DateTime" Precision="0" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="tenchucvu" Type="Int32" Nullable="false" />
+          <Property Name="trangthai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="maphong" Type="Int32" />
+          <Property Name="MaChamCong" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MaQR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Attendances" Relationship="Self.FK__Attendanc__EmpId__2DE6D218" FromRole="nhanvien" ToRole="Attendance" />
+          <NavigationProperty Name="baocao_congviec" Relationship="Self.FK__baocao_co__nguoi__3F115E1A" FromRole="nhanvien" ToRole="baocao_congviec" />
+          <NavigationProperty Name="baocao_congviec1" Relationship="Self.FK__baocao_con__manv__3E1D39E1" FromRole="nhanvien" ToRole="baocao_congviec" />
+          <NavigationProperty Name="chucvu" Relationship="Self.FK__nhanvien__tenchu__70DDC3D8" FromRole="nhanvien" ToRole="chucvu" />
+          <NavigationProperty Name="congviecs" Relationship="Self.FK__congviec__nguoig__0E6E26BF" FromRole="nhanvien" ToRole="congviec" />
+          <NavigationProperty Name="dangnhap" Relationship="Self.FK__nhanvien__madang__6FE99F9F" FromRole="nhanvien" ToRole="dangnhap" />
+          <NavigationProperty Name="lichcas" Relationship="Self.FK__lichca__manv__2A164134" FromRole="nhanvien" ToRole="lichca" />
+          <NavigationProperty Name="lichlamviecs" Relationship="Self.FK__lichlamvie__manv__01142BA1" FromRole="nhanvien" ToRole="lichlamviec" />
+          <NavigationProperty Name="lichsu_danhgia" Relationship="Self.FK__lichsu_da__nguoi__498EEC8D" FromRole="nhanvien" ToRole="lichsu_danhgia" />
+          <NavigationProperty Name="phongban" Relationship="Self.FK__nhanvien__maphon__71D1E811" FromRole="nhanvien" ToRole="phongban" />
+          <NavigationProperty Name="PhanCongs" Relationship="Self.FK__PhanCong__manv__14270015" FromRole="nhanvien" ToRole="PhanCong" />
+          <NavigationProperty Name="thamgia_duan" Relationship="Self.FK__thamgia_du__manv__7B5B524B" FromRole="nhanvien" ToRole="thamgia_duan" />
+          <NavigationProperty Name="thongbaos" Relationship="Self.FK__thongbao__nguoi___367C1819" FromRole="nhanvien" ToRole="thongbao" />
+          <NavigationProperty Name="thongbaos1" Relationship="Self.FK__thongbao__nguoin__3587F3E0" FromRole="nhanvien" ToRole="thongbao" />
+          <NavigationProperty Name="TimeLogs" Relationship="Self.FK__TimeLog__manv__25518C17" FromRole="nhanvien" ToRole="TimeLog" />
+          <NavigationProperty Name="LichSuTangLuongs" Relationship="ql_nhanvienModel.FK__LichSuTan__NgayT__634EBE90" FromRole="nhanvien" ToRole="LichSuTangLuong" />
+          <NavigationProperty Name="chitietluongs" Relationship="ql_nhanvienModel.FK_ChiTietLuong_NhanVien" FromRole="nhanvien" ToRole="chitietluong" />
+          <NavigationProperty Name="NhanVienLuong" Relationship="ql_nhanvienModel.FK_NhanVienLuong_NhanVien" FromRole="nhanvien" ToRole="NhanVienLuong" />
+          <Property Name="face_data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="NhanVienLuong">
+          <Key>
+            <PropertyRef Name="Manv" />
+          </Key>
+          <Property Name="Manv" Type="Int32" Nullable="false" />
+          <Property Name="LuongCoBan" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="LuongTheoGio" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="nhanvien" Relationship="ql_nhanvienModel.FK_NhanVienLuong_NhanVien" FromRole="NhanVienLuong" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="PhanCong">
+          <Key>
+            <PropertyRef Name="maphancong" />
+          </Key>
+          <Property Name="maphancong" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="macv" Type="Int32" Nullable="false" />
+          <Property Name="manv" Type="Int32" Nullable="false" />
+          <Property Name="ngaygiao" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="congviec" Relationship="Self.FK__PhanCong__macv__1332DBDC" FromRole="PhanCong" ToRole="congviec" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__PhanCong__manv__14270015" FromRole="PhanCong" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="phongban">
+          <Key>
+            <PropertyRef Name="maphong" />
+          </Key>
+          <Property Name="maphong" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tenphong" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="mota" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="nhanviens" Relationship="Self.FK__nhanvien__maphon__71D1E811" FromRole="phongban" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="quenmk">
+          <Key>
+            <PropertyRef Name="tokenid" />
+          </Key>
+          <Property Name="tokenid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="madangnhap" Type="Int32" Nullable="false" />
+          <Property Name="token" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="expirytime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="isused" Type="Boolean" />
+          <NavigationProperty Name="dangnhap" Relationship="Self.FK__quenmk__madangnh__66603565" FromRole="quenmk" ToRole="dangnhap" />
+        </EntityType>
+        <EntityType Name="thamgia_duan">
+          <Key>
+            <PropertyRef Name="manv" />
+            <PropertyRef Name="mada" />
+          </Key>
+          <Property Name="manv" Type="Int32" Nullable="false" />
+          <Property Name="mada" Type="Int32" Nullable="false" />
+          <Property Name="vaitro" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ngaythamgia" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="duan" Relationship="Self.FK__thamgia_du__mada__7C4F7684" FromRole="thamgia_duan" ToRole="duan" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__thamgia_du__manv__7B5B524B" FromRole="thamgia_duan" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="thongbao">
+          <Key>
+            <PropertyRef Name="mathongbao" />
+          </Key>
+          <Property Name="mathongbao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nguoinhan" Type="Int32" Nullable="false" />
+          <Property Name="nguoi_gui" Type="Int32" />
+          <Property Name="loaithongbao" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="tieude" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="noidung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="lienket" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ngaygui" Type="DateTime" Precision="3" />
+          <Property Name="thoigiantao" Type="DateTime" Precision="3" />
+          <Property Name="daxem" Type="Boolean" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__thongbao__nguoi___367C1819" FromRole="thongbao" ToRole="nhanvien" />
+          <NavigationProperty Name="nhanvien1" Relationship="Self.FK__thongbao__nguoin__3587F3E0" FromRole="thongbao" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="TimeLog">
+          <Key>
+            <PropertyRef Name="matimelog" />
+          </Key>
+          <Property Name="matimelog" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="manv" Type="Int32" Nullable="false" />
+          <Property Name="macv" Type="Int32" Nullable="false" />
+          <Property Name="batdau" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ketthuc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="tongtg" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="ghichu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="congviec" Relationship="Self.FK__TimeLog__macv__2645B050" FromRole="TimeLog" ToRole="congviec" />
+          <NavigationProperty Name="nhanvien" Relationship="Self.FK__TimeLog__manv__25518C17" FromRole="TimeLog" ToRole="nhanvien" />
+        </EntityType>
+        <EntityType Name="vaitro">
+          <Key>
+            <PropertyRef Name="mavt" />
+          </Key>
+          <Property Name="mavt" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tenvaitro" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="mota" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="dangnhaps" Relationship="Self.FK__dangnhap__mavt__619B8048" FromRole="vaitro" ToRole="dangnhap" />
+        </EntityType>
+        <EntityType Name="v_ChiTietCongViec">
+          <Key>
+            <PropertyRef Name="macv" />
+            <PropertyRef Name="tieude" />
+            <PropertyRef Name="thoigian_bd" />
+            <PropertyRef Name="thoigian_kt" />
+          </Key>
+          <Property Name="macv" Type="Int32" Nullable="false" />
+          <Property Name="tieude" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="mota" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="mucdo_uutien" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="trangthai" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="tiendo" Type="Byte" />
+          <Property Name="thoigian_bd" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="thoigian_kt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="loaicv" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ma_nguoi_giao" Type="Int32" />
+          <Property Name="ten_nguoi_giao" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="tendangnhap_nguoi_giao" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ma_nguoi_nhan" Type="Int32" />
+          <Property Name="ten_nguoi_nhan" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="tendangnhap_nguoi_nhan" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ngaygiao" Type="DateTime" Precision="0" />
+          <Property Name="malv" Type="Int32" />
+          <Property Name="tieude_lichlamviec" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ngaybatdau" Type="DateTime" Precision="0" />
+          <Property Name="ngayketthuc" Type="DateTime" Precision="0" />
+          <Property Name="tenduan" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK__Attendanc__EmpId__2DE6D218">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="Attendance" Type="Self.Attendance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="Attendance">
+              <PropertyRef Name="EmpId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_co__nguoi__3F115E1A">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1" />
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="baocao_congviec">
+              <PropertyRef Name="nguoidaidanhgia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_con__macv__3D2915A8">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="baocao_congviec">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_con__manv__3E1D39E1">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="baocao_congviec">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__baocao_ta__mabao__44CA3770">
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="baocao_taptin" Type="Self.baocao_taptin" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="baocao_congviec">
+              <PropertyRef Name="mabaocao" />
+            </Principal>
+            <Dependent Role="baocao_taptin">
+              <PropertyRef Name="mabaocao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichsu_da__mabao__489AC854">
+          <End Role="baocao_congviec" Type="Self.baocao_congviec" Multiplicity="1" />
+          <End Role="lichsu_danhgia" Type="Self.lichsu_danhgia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="baocao_congviec">
+              <PropertyRef Name="mabaocao" />
+            </Principal>
+            <Dependent Role="lichsu_danhgia">
+              <PropertyRef Name="mabaocao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhanvien__tenchu__70DDC3D8">
+          <End Role="chucvu" Type="Self.chucvu" Multiplicity="1" />
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="chucvu">
+              <PropertyRef Name="machucvu" />
+            </Principal>
+            <Dependent Role="nhanvien">
+              <PropertyRef Name="tenchucvu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__congviec__malv__0D7A0286">
+          <End Role="lichlamviec" Type="Self.lichlamviec" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="congviec" Type="Self.congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="lichlamviec">
+              <PropertyRef Name="malv" />
+            </Principal>
+            <Dependent Role="congviec">
+              <PropertyRef Name="malv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__congviec__nguoig__0E6E26BF">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1" />
+          <End Role="congviec" Type="Self.congviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="congviec">
+              <PropertyRef Name="nguoigiao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichca__macv__2B0A656D">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="0..1" />
+          <End Role="lichca" Type="Self.lichca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="lichca">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhacnho__macv__208CD6FA">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1" />
+          <End Role="nhacnho" Type="Self.nhacnho" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="nhacnho">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PhanCong__macv__1332DBDC">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1" />
+          <End Role="PhanCong" Type="Self.PhanCong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="PhanCong">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TimeLog__macv__2645B050">
+          <End Role="congviec" Type="Self.congviec" Multiplicity="1" />
+          <End Role="TimeLog" Type="Self.TimeLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="congviec">
+              <PropertyRef Name="macv" />
+            </Principal>
+            <Dependent Role="TimeLog">
+              <PropertyRef Name="macv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__dangnhap__mavt__619B8048">
+          <End Role="vaitro" Type="Self.vaitro" Multiplicity="1" />
+          <End Role="dangnhap" Type="Self.dangnhap" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="vaitro">
+              <PropertyRef Name="mavt" />
+            </Principal>
+            <Dependent Role="dangnhap">
+              <PropertyRef Name="mavt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhanvien__madang__6FE99F9F">
+          <End Role="dangnhap" Type="Self.dangnhap" Multiplicity="1" />
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="dangnhap">
+              <PropertyRef Name="madangnhap" />
+            </Principal>
+            <Dependent Role="nhanvien">
+              <PropertyRef Name="madangnhap" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__quenmk__madangnh__66603565">
+          <End Role="dangnhap" Type="Self.dangnhap" Multiplicity="1" />
+          <End Role="quenmk" Type="Self.quenmk" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="dangnhap">
+              <PropertyRef Name="madangnhap" />
+            </Principal>
+            <Dependent Role="quenmk">
+              <PropertyRef Name="madangnhap" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichlamvie__mada__02084FDA">
+          <End Role="duan" Type="Self.duan" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="lichlamviec" Type="Self.lichlamviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="duan">
+              <PropertyRef Name="mada" />
+            </Principal>
+            <Dependent Role="lichlamviec">
+              <PropertyRef Name="mada" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thamgia_du__mada__7C4F7684">
+          <End Role="duan" Type="Self.duan" Multiplicity="1" />
+          <End Role="thamgia_duan" Type="Self.thamgia_duan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="duan">
+              <PropertyRef Name="mada" />
+            </Principal>
+            <Dependent Role="thamgia_duan">
+              <PropertyRef Name="mada" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichca__manv__2A164134">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="lichca" Type="Self.lichca" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="lichca">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichlamvie__manv__01142BA1">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="lichlamviec" Type="Self.lichlamviec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="lichlamviec">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__lichsu_da__nguoi__498EEC8D">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="lichsu_danhgia" Type="Self.lichsu_danhgia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="lichsu_danhgia">
+              <PropertyRef Name="nguoidaidanhgia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__nhanvien__maphon__71D1E811">
+          <End Role="phongban" Type="Self.phongban" Multiplicity="0..1" />
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="phongban">
+              <PropertyRef Name="maphong" />
+            </Principal>
+            <Dependent Role="nhanvien">
+              <PropertyRef Name="maphong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PhanCong__manv__14270015">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="PhanCong" Type="Self.PhanCong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="PhanCong">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thamgia_du__manv__7B5B524B">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="thamgia_duan" Type="Self.thamgia_duan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="thamgia_duan">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thongbao__nguoi___367C1819">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="0..1" />
+          <End Role="thongbao" Type="Self.thongbao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="thongbao">
+              <PropertyRef Name="nguoi_gui" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__thongbao__nguoin__3587F3E0">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="thongbao" Type="Self.thongbao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="thongbao">
+              <PropertyRef Name="nguoinhan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TimeLog__manv__25518C17">
+          <End Role="nhanvien" Type="Self.nhanvien" Multiplicity="1" />
+          <End Role="TimeLog" Type="Self.TimeLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="TimeLog">
+              <PropertyRef Name="manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ql_nhanvienEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Attendances" EntityType="Self.Attendance" />
+          <EntitySet Name="baocao_congviec" EntityType="Self.baocao_congviec" />
+          <EntitySet Name="baocao_taptin" EntityType="Self.baocao_taptin" />
+          <EntitySet Name="chitietluongs" EntityType="Self.chitietluong" />
+          <EntitySet Name="chucvus" EntityType="Self.chucvu" />
+          <EntitySet Name="congviecs" EntityType="Self.congviec" />
+          <EntitySet Name="dangnhaps" EntityType="Self.dangnhap" />
+          <EntitySet Name="duans" EntityType="Self.duan" />
+          <EntitySet Name="lichcas" EntityType="Self.lichca" />
+          <EntitySet Name="lichlamviecs" EntityType="Self.lichlamviec" />
+          <EntitySet Name="lichsu_danhgia" EntityType="Self.lichsu_danhgia" />
+          <EntitySet Name="nhacnhoes" EntityType="Self.nhacnho" />
+          <EntitySet Name="nhanviens" EntityType="Self.nhanvien" />
+          <EntitySet Name="NhanVienLuongs" EntityType="Self.NhanVienLuong" />
+          <EntitySet Name="PhanCongs" EntityType="Self.PhanCong" />
+          <EntitySet Name="phongbans" EntityType="Self.phongban" />
+          <EntitySet Name="quenmks" EntityType="Self.quenmk" />
+          <EntitySet Name="thamgia_duan" EntityType="Self.thamgia_duan" />
+          <EntitySet Name="thongbaos" EntityType="Self.thongbao" />
+          <EntitySet Name="TimeLogs" EntityType="Self.TimeLog" />
+          <EntitySet Name="vaitroes" EntityType="Self.vaitro" />
+          <EntitySet Name="v_ChiTietCongViec" EntityType="Self.v_ChiTietCongViec" />
+          <AssociationSet Name="FK__Attendanc__EmpId__2DE6D218" Association="Self.FK__Attendanc__EmpId__2DE6D218">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="Attendance" EntitySet="Attendances" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_co__nguoi__3F115E1A" Association="Self.FK__baocao_co__nguoi__3F115E1A">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_con__macv__3D2915A8" Association="Self.FK__baocao_con__macv__3D2915A8">
+            <End Role="congviec" EntitySet="congviecs" />
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_con__manv__3E1D39E1" Association="Self.FK__baocao_con__manv__3E1D39E1">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__baocao_ta__mabao__44CA3770" Association="Self.FK__baocao_ta__mabao__44CA3770">
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+            <End Role="baocao_taptin" EntitySet="baocao_taptin" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichsu_da__mabao__489AC854" Association="Self.FK__lichsu_da__mabao__489AC854">
+            <End Role="baocao_congviec" EntitySet="baocao_congviec" />
+            <End Role="lichsu_danhgia" EntitySet="lichsu_danhgia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhanvien__tenchu__70DDC3D8" Association="Self.FK__nhanvien__tenchu__70DDC3D8">
+            <End Role="chucvu" EntitySet="chucvus" />
+            <End Role="nhanvien" EntitySet="nhanviens" />
+          </AssociationSet>
+          <AssociationSet Name="FK__congviec__malv__0D7A0286" Association="Self.FK__congviec__malv__0D7A0286">
+            <End Role="lichlamviec" EntitySet="lichlamviecs" />
+            <End Role="congviec" EntitySet="congviecs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__congviec__nguoig__0E6E26BF" Association="Self.FK__congviec__nguoig__0E6E26BF">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="congviec" EntitySet="congviecs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichca__macv__2B0A656D" Association="Self.FK__lichca__macv__2B0A656D">
+            <End Role="congviec" EntitySet="congviecs" />
+            <End Role="lichca" EntitySet="lichcas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhacnho__macv__208CD6FA" Association="Self.FK__nhacnho__macv__208CD6FA">
+            <End Role="congviec" EntitySet="congviecs" />
+            <End Role="nhacnho" EntitySet="nhacnhoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PhanCong__macv__1332DBDC" Association="Self.FK__PhanCong__macv__1332DBDC">
+            <End Role="congviec" EntitySet="congviecs" />
+            <End Role="PhanCong" EntitySet="PhanCongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TimeLog__macv__2645B050" Association="Self.FK__TimeLog__macv__2645B050">
+            <End Role="congviec" EntitySet="congviecs" />
+            <End Role="TimeLog" EntitySet="TimeLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__dangnhap__mavt__619B8048" Association="Self.FK__dangnhap__mavt__619B8048">
+            <End Role="vaitro" EntitySet="vaitroes" />
+            <End Role="dangnhap" EntitySet="dangnhaps" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhanvien__madang__6FE99F9F" Association="Self.FK__nhanvien__madang__6FE99F9F">
+            <End Role="dangnhap" EntitySet="dangnhaps" />
+            <End Role="nhanvien" EntitySet="nhanviens" />
+          </AssociationSet>
+          <AssociationSet Name="FK__quenmk__madangnh__66603565" Association="Self.FK__quenmk__madangnh__66603565">
+            <End Role="dangnhap" EntitySet="dangnhaps" />
+            <End Role="quenmk" EntitySet="quenmks" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichlamvie__mada__02084FDA" Association="Self.FK__lichlamvie__mada__02084FDA">
+            <End Role="duan" EntitySet="duans" />
+            <End Role="lichlamviec" EntitySet="lichlamviecs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thamgia_du__mada__7C4F7684" Association="Self.FK__thamgia_du__mada__7C4F7684">
+            <End Role="duan" EntitySet="duans" />
+            <End Role="thamgia_duan" EntitySet="thamgia_duan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichca__manv__2A164134" Association="Self.FK__lichca__manv__2A164134">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="lichca" EntitySet="lichcas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichlamvie__manv__01142BA1" Association="Self.FK__lichlamvie__manv__01142BA1">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="lichlamviec" EntitySet="lichlamviecs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__lichsu_da__nguoi__498EEC8D" Association="Self.FK__lichsu_da__nguoi__498EEC8D">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="lichsu_danhgia" EntitySet="lichsu_danhgia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__nhanvien__maphon__71D1E811" Association="Self.FK__nhanvien__maphon__71D1E811">
+            <End Role="phongban" EntitySet="phongbans" />
+            <End Role="nhanvien" EntitySet="nhanviens" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PhanCong__manv__14270015" Association="Self.FK__PhanCong__manv__14270015">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="PhanCong" EntitySet="PhanCongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thamgia_du__manv__7B5B524B" Association="Self.FK__thamgia_du__manv__7B5B524B">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="thamgia_duan" EntitySet="thamgia_duan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thongbao__nguoi___367C1819" Association="Self.FK__thongbao__nguoi___367C1819">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="thongbao" EntitySet="thongbaos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__thongbao__nguoin__3587F3E0" Association="Self.FK__thongbao__nguoin__3587F3E0">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="thongbao" EntitySet="thongbaos" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TimeLog__manv__25518C17" Association="Self.FK__TimeLog__manv__25518C17">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="TimeLog" EntitySet="TimeLogs" />
+          </AssociationSet>
+          <FunctionImport Name="sp_DanhGiaBaoCao">
+            <Parameter Name="MaBaoCao" Mode="In" Type="Int32" />
+            <Parameter Name="MaQuanLy" Mode="In" Type="Int32" />
+            <Parameter Name="DanhGia" Mode="In" Type="String" />
+            <Parameter Name="DiemDanhGia" Mode="In" Type="Double" />
+            <Parameter Name="NhanXet" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_TinhLuongChiTiet">
+            <Parameter Name="Thang" Mode="In" Type="Int32" />
+            <Parameter Name="Nam" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="LichSuTangLuongs" EntityType="ql_nhanvienModel.LichSuTangLuong" />
+          <AssociationSet Name="FK__LichSuTan__NgayT__634EBE90" Association="ql_nhanvienModel.FK__LichSuTan__NgayT__634EBE90">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="LichSuTangLuong" EntitySet="LichSuTangLuongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietLuong_NhanVien" Association="ql_nhanvienModel.FK_ChiTietLuong_NhanVien">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="chitietluong" EntitySet="chitietluongs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NhanVienLuong_NhanVien" Association="ql_nhanvienModel.FK_NhanVienLuong_NhanVien">
+            <End Role="nhanvien" EntitySet="nhanviens" />
+            <End Role="NhanVienLuong" EntitySet="NhanVienLuongs" />
+          </AssociationSet>
+          <EntitySet Name="LoginFailLogs" EntityType="ql_nhanvienModel.LoginFailLog" />
+        </EntityContainer>
+        <EntityType Name="LichSuTangLuong">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Manv" Type="Int32" Nullable="false" />
+          <Property Name="LuongCu" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LuongMoi" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LyDo" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NgayApDung" Type="DateTime" Precision="0" />
+          <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="nhanvien" Relationship="ql_nhanvienModel.FK__LichSuTan__NgayT__634EBE90" FromRole="LichSuTangLuong" ToRole="nhanvien" />
+        </EntityType>
+        <Association Name="FK__LichSuTan__NgayT__634EBE90">
+          <End Type="ql_nhanvienModel.nhanvien" Role="nhanvien" Multiplicity="1" />
+          <End Type="ql_nhanvienModel.LichSuTangLuong" Role="LichSuTangLuong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="LichSuTangLuong">
+              <PropertyRef Name="Manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietLuong_NhanVien">
+          <End Type="ql_nhanvienModel.nhanvien" Role="nhanvien" Multiplicity="1" />
+          <End Type="ql_nhanvienModel.chitietluong" Role="chitietluong" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="chitietluong">
+              <PropertyRef Name="Manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NhanVienLuong_NhanVien">
+          <End Type="ql_nhanvienModel.nhanvien" Role="nhanvien" Multiplicity="1" />
+          <End Type="ql_nhanvienModel.NhanVienLuong" Role="NhanVienLuong" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="nhanvien">
+              <PropertyRef Name="manv" />
+            </Principal>
+            <Dependent Role="NhanVienLuong">
+              <PropertyRef Name="Manv" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="LoginFailLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="madangnhap" Type="Int32" />
+          <Property Name="Username" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IpAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserAgent" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Reason" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ql_nhanvienModelStoreContainer" CdmEntityContainer="ql_nhanvienEntities">
+          <EntitySetMapping Name="Attendances">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.Attendance">
+              <MappingFragment StoreEntitySet="Attendance">
+                <ScalarProperty Name="AttId" ColumnName="AttId" />
+                <ScalarProperty Name="EmpId" ColumnName="EmpId" />
+                <ScalarProperty Name="CheckType" ColumnName="CheckType" />
+                <ScalarProperty Name="CheckTime" ColumnName="CheckTime" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="baocao_congviec">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.baocao_congviec">
+              <MappingFragment StoreEntitySet="baocao_congviec">
+                <ScalarProperty Name="mabaocao" ColumnName="mabaocao" />
+                <ScalarProperty Name="macv" ColumnName="macv" />
+                <ScalarProperty Name="manv" ColumnName="manv" />
+                <ScalarProperty Name="tieude" ColumnName="tieude" />
+                <ScalarProperty Name="noidung" ColumnName="noidung" />
+                <ScalarProperty Name="ngaybaocao" ColumnName="ngaybaocao" />
+                <ScalarProperty Name="trangthai" ColumnName="trangthai" />
+                <ScalarProperty Name="danhgia" ColumnName="danhgia" />
+                <ScalarProperty Name="diem_danhgia" ColumnName="diem_danhgia" />
+                <ScalarProperty Name="nhanxet" ColumnName="nhanxet" />
+                <ScalarProperty Name="nguoidaidanhgia" ColumnName="nguoidaidanhgia" />
+                <ScalarProperty Name="ngaydanhgia" ColumnName="ngaydanhgia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="baocao_taptin">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.baocao_taptin">
+              <MappingFragment StoreEntitySet="baocao_taptin">
+                <ScalarProperty Name="mataptin" ColumnName="mataptin" />
+                <ScalarProperty Name="mabaocao" ColumnName="mabaocao" />
+                <ScalarProperty Name="duongdan" ColumnName="duongdan" />
+                <ScalarProperty Name="loai" ColumnName="loai" />
+                <ScalarProperty Name="ngaytai" ColumnName="ngaytai" />
+                <ScalarProperty Name="ghichu" ColumnName="ghichu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="chitietluongs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.chitietluong">
+              <MappingFragment StoreEntitySet="chitietluong">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Manv" ColumnName="Manv" />
+                <ScalarProperty Name="Thang" ColumnName="Thang" />
+                <ScalarProperty Name="Nam" ColumnName="Nam" />
+                <ScalarProperty Name="GioLam" ColumnName="GioLam" />
+                <ScalarProperty Name="LuongCoBan" ColumnName="LuongCoBan" />
+                <ScalarProperty Name="LuongTheoGio" ColumnName="LuongTheoGio" />
+                <ScalarProperty Name="PhuCap" ColumnName="PhuCap" />
+                <ScalarProperty Name="Thuong" ColumnName="Thuong" />
+                <ScalarProperty Name="Phat" ColumnName="Phat" />
+                <ScalarProperty Name="TongLuong" ColumnName="TongLuong" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="chucvus">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.chucvu">
+              <MappingFragment StoreEntitySet="chucvu">
+                <ScalarProperty Name="machucvu" ColumnName="machucvu" />
+                <ScalarProperty Name="tenchucvu" ColumnName="tenchucvu" />
+                <ScalarProperty Name="phucap_cv" ColumnName="phucap_cv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="congviecs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.congviec">
+              <MappingFragment StoreEntitySet="congviec">
+                <ScalarProperty Name="macv" ColumnName="macv" />
+                <ScalarProperty Name="malv" ColumnName="malv" />
+                <ScalarProperty Name="tieude" ColumnName="tieude" />
+                <ScalarProperty Name="mota" ColumnName="mota" />
+                <ScalarProperty Name="thoigian_bd" ColumnName="thoigian_bd" />
+                <ScalarProperty Name="thoigian_kt" ColumnName="thoigian_kt" />
+                <ScalarProperty Name="mucdo_uutien" ColumnName="mucdo_uutien" />
+                <ScalarProperty Name="trangthai" ColumnName="trangthai" />
+                <ScalarProperty Name="nguoigiao" ColumnName="nguoigiao" />
+                <ScalarProperty Name="tiendo" ColumnName="tiendo" />
+                <ScalarProperty Name="loaicv" ColumnName="loaicv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="dangnhaps">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.dangnhap">
+              <MappingFragment StoreEntitySet="dangnhap">
+                <ScalarProperty Name="lastFailedAt" ColumnName="lastFailedAt" />
+                <ScalarProperty Name="lockUntil" ColumnName="lockUntil" />
+                <ScalarProperty Name="failedCount" ColumnName="failedCount" />
+                <ScalarProperty Name="madangnhap" ColumnName="madangnhap" />
+                <ScalarProperty Name="tendangnhap" ColumnName="tendangnhap" />
+                <ScalarProperty Name="matkhauHash" ColumnName="matkhauHash" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="tennguoidung" ColumnName="tennguoidung" />
+                <ScalarProperty Name="sdt" ColumnName="sdt" />
+                <ScalarProperty Name="diachi" ColumnName="diachi" />
+                <ScalarProperty Name="ngaytao" ColumnName="ngaytao" />
+                <ScalarProperty Name="ngaysua" ColumnName="ngaysua" />
+                <ScalarProperty Name="mavt" ColumnName="mavt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="duans">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.duan">
+              <MappingFragment StoreEntitySet="duan">
+                <ScalarProperty Name="mada" ColumnName="mada" />
+                <ScalarProperty Name="tenduan" ColumnName="tenduan" />
+                <ScalarProperty Name="mota" ColumnName="mota" />
+                <ScalarProperty Name="ngaybatdau" ColumnName="ngaybatdau" />
+                <ScalarProperty Name="ngaydukienhoanthanh" ColumnName="ngaydukienhoanthanh" />
+                <ScalarProperty Name="trangthai" ColumnName="trangthai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="lichcas">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.lichca">
+              <MappingFragment StoreEntitySet="lichca">
+                <ScalarProperty Name="malichca" ColumnName="malichca" />
+                <ScalarProperty Name="manv" ColumnName="manv" />
+                <ScalarProperty Name="ngay" ColumnName="ngay" />
+                <ScalarProperty Name="giobd" ColumnName="giobd" />
+                <ScalarProperty Name="giokt" ColumnName="giokt" />
+                <ScalarProperty Name="macv" ColumnName="macv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="lichlamviecs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.lichlamviec">
+              <MappingFragment StoreEntitySet="lichlamviec">
+                <ScalarProperty Name="malv" ColumnName="malv" />
+                <ScalarProperty Name="manv" ColumnName="manv" />
+                <ScalarProperty Name="mada" ColumnName="mada" />
+                <ScalarProperty Name="tieude" ColumnName="tieude" />
+                <ScalarProperty Name="loai" ColumnName="loai" />
+                <ScalarProperty Name="ngaybatdau" ColumnName="ngaybatdau" />
+                <ScalarProperty Name="ngayketthuc" ColumnName="ngayketthuc" />
+                <ScalarProperty Name="ghichu" ColumnName="ghichu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="lichsu_danhgia">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.lichsu_danhgia">
+              <MappingFragment StoreEntitySet="lichsu_danhgia">
+                <ScalarProperty Name="malichsu" ColumnName="malichsu" />
+                <ScalarProperty Name="mabaocao" ColumnName="mabaocao" />
+                <ScalarProperty Name="nguoidaidanhgia" ColumnName="nguoidaidanhgia" />
+                <ScalarProperty Name="danhgia_cu" ColumnName="danhgia_cu" />
+                <ScalarProperty Name="diem_cu" ColumnName="diem_cu" />
+                <ScalarProperty Name="nhanxet_cu" ColumnName="nhanxet_cu" />
+                <ScalarProperty Name="ngaydanhgia_cu" ColumnName="ngaydanhgia_cu" />
+                <ScalarProperty Name="thoigian_ghi" ColumnName="thoigian_ghi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="nhacnhoes">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.nhacnho">
+              <MappingFragment StoreEntitySet="nhacnho">
+                <ScalarProperty Name="manhacnho" ColumnName="manhacnho" />
+                <ScalarProperty Name="macv" ColumnName="macv" />
+                <ScalarProperty Name="thoigiannhac" ColumnName="thoigiannhac" />
+                <ScalarProperty Name="hinhthuc" ColumnName="hinhthuc" />
+                <ScalarProperty Name="isSent" ColumnName="isSent" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="nhanviens">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.nhanvien">
+              <MappingFragment StoreEntitySet="nhanvien">
+                <ScalarProperty Name="face_data" ColumnName="face_data" />
+                <ScalarProperty Name="manv" ColumnName="manv" />
+                <ScalarProperty Name="madangnhap" ColumnName="madangnhap" />
+                <ScalarProperty Name="hoten" ColumnName="hoten" />
+                <ScalarProperty Name="ngaysinh" ColumnName="ngaysinh" />
+                <ScalarProperty Name="sdt" ColumnName="sdt" />
+                <ScalarProperty Name="gioitinh" ColumnName="gioitinh" />
+                <ScalarProperty Name="diachi" ColumnName="diachi" />
+                <ScalarProperty Name="ngayvaolam" ColumnName="ngayvaolam" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="tenchucvu" ColumnName="tenchucvu" />
+                <ScalarProperty Name="trangthai" ColumnName="trangthai" />
+                <ScalarProperty Name="maphong" ColumnName="maphong" />
+                <ScalarProperty Name="MaChamCong" ColumnName="MaChamCong" />
+                <ScalarProperty Name="MaQR" ColumnName="MaQR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NhanVienLuongs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.NhanVienLuong">
+              <MappingFragment StoreEntitySet="NhanVienLuong">
+                <ScalarProperty Name="Manv" ColumnName="Manv" />
+                <ScalarProperty Name="LuongCoBan" ColumnName="LuongCoBan" />
+                <ScalarProperty Name="LuongTheoGio" ColumnName="LuongTheoGio" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PhanCongs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.PhanCong">
+              <MappingFragment StoreEntitySet="PhanCong">
+                <ScalarProperty Name="maphancong" ColumnName="maphancong" />
+                <ScalarProperty Name="macv" ColumnName="macv" />
+                <ScalarProperty Name="manv" ColumnName="manv" />
+                <ScalarProperty Name="ngaygiao" ColumnName="ngaygiao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="phongbans">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.phongban">
+              <MappingFragment StoreEntitySet="phongban">
+                <ScalarProperty Name="maphong" ColumnName="maphong" />
+                <ScalarProperty Name="tenphong" ColumnName="tenphong" />
+                <ScalarProperty Name="mota" ColumnName="mota" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="quenmks">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.quenmk">
+              <MappingFragment StoreEntitySet="quenmk">
+                <ScalarProperty Name="tokenid" ColumnName="tokenid" />
+                <ScalarProperty Name="madangnhap" ColumnName="madangnhap" />
+                <ScalarProperty Name="token" ColumnName="token" />
+                <ScalarProperty Name="expirytime" ColumnName="expirytime" />
+                <ScalarProperty Name="isused" ColumnName="isused" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="thamgia_duan">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.thamgia_duan">
+              <MappingFragment StoreEntitySet="thamgia_duan">
+                <ScalarProperty Name="manv" ColumnName="manv" />
+                <ScalarProperty Name="mada" ColumnName="mada" />
+                <ScalarProperty Name="vaitro" ColumnName="vaitro" />
+                <ScalarProperty Name="ngaythamgia" ColumnName="ngaythamgia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="thongbaos">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.thongbao">
+              <MappingFragment StoreEntitySet="thongbao">
+                <ScalarProperty Name="mathongbao" ColumnName="mathongbao" />
+                <ScalarProperty Name="nguoinhan" ColumnName="nguoinhan" />
+                <ScalarProperty Name="nguoi_gui" ColumnName="nguoi_gui" />
+                <ScalarProperty Name="loaithongbao" ColumnName="loaithongbao" />
+                <ScalarProperty Name="tieude" ColumnName="tieude" />
+                <ScalarProperty Name="noidung" ColumnName="noidung" />
+                <ScalarProperty Name="lienket" ColumnName="lienket" />
+                <ScalarProperty Name="ngaygui" ColumnName="ngaygui" />
+                <ScalarProperty Name="thoigiantao" ColumnName="thoigiantao" />
+                <ScalarProperty Name="daxem" ColumnName="daxem" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TimeLogs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.TimeLog">
+              <MappingFragment StoreEntitySet="TimeLog">
+                <ScalarProperty Name="matimelog" ColumnName="matimelog" />
+                <ScalarProperty Name="manv" ColumnName="manv" />
+                <ScalarProperty Name="macv" ColumnName="macv" />
+                <ScalarProperty Name="batdau" ColumnName="batdau" />
+                <ScalarProperty Name="ketthuc" ColumnName="ketthuc" />
+                <ScalarProperty Name="tongtg" ColumnName="tongtg" />
+                <ScalarProperty Name="ghichu" ColumnName="ghichu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vaitroes">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.vaitro">
+              <MappingFragment StoreEntitySet="vaitro">
+                <ScalarProperty Name="mavt" ColumnName="mavt" />
+                <ScalarProperty Name="tenvaitro" ColumnName="tenvaitro" />
+                <ScalarProperty Name="mota" ColumnName="mota" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="v_ChiTietCongViec">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.v_ChiTietCongViec">
+              <MappingFragment StoreEntitySet="v_ChiTietCongViec">
+                <ScalarProperty Name="macv" ColumnName="macv" />
+                <ScalarProperty Name="tieude" ColumnName="tieude" />
+                <ScalarProperty Name="mota" ColumnName="mota" />
+                <ScalarProperty Name="mucdo_uutien" ColumnName="mucdo_uutien" />
+                <ScalarProperty Name="trangthai" ColumnName="trangthai" />
+                <ScalarProperty Name="tiendo" ColumnName="tiendo" />
+                <ScalarProperty Name="thoigian_bd" ColumnName="thoigian_bd" />
+                <ScalarProperty Name="thoigian_kt" ColumnName="thoigian_kt" />
+                <ScalarProperty Name="loaicv" ColumnName="loaicv" />
+                <ScalarProperty Name="ma_nguoi_giao" ColumnName="ma_nguoi_giao" />
+                <ScalarProperty Name="ten_nguoi_giao" ColumnName="ten_nguoi_giao" />
+                <ScalarProperty Name="tendangnhap_nguoi_giao" ColumnName="tendangnhap_nguoi_giao" />
+                <ScalarProperty Name="ma_nguoi_nhan" ColumnName="ma_nguoi_nhan" />
+                <ScalarProperty Name="ten_nguoi_nhan" ColumnName="ten_nguoi_nhan" />
+                <ScalarProperty Name="tendangnhap_nguoi_nhan" ColumnName="tendangnhap_nguoi_nhan" />
+                <ScalarProperty Name="ngaygiao" ColumnName="ngaygiao" />
+                <ScalarProperty Name="malv" ColumnName="malv" />
+                <ScalarProperty Name="tieude_lichlamviec" ColumnName="tieude_lichlamviec" />
+                <ScalarProperty Name="ngaybatdau" ColumnName="ngaybatdau" />
+                <ScalarProperty Name="ngayketthuc" ColumnName="ngayketthuc" />
+                <ScalarProperty Name="tenduan" ColumnName="tenduan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_DanhGiaBaoCao" FunctionName="ql_nhanvienModel.Store.sp_DanhGiaBaoCao" />
+          <FunctionImportMapping FunctionImportName="sp_TinhLuongChiTiet" FunctionName="ql_nhanvienModel.Store.sp_TinhLuongChiTiet" />
+          <EntitySetMapping Name="LichSuTangLuongs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.LichSuTangLuong">
+              <MappingFragment StoreEntitySet="LichSuTangLuong">
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+                <ScalarProperty Name="NgayApDung" ColumnName="NgayApDung" />
+                <ScalarProperty Name="LyDo" ColumnName="LyDo" />
+                <ScalarProperty Name="LuongMoi" ColumnName="LuongMoi" />
+                <ScalarProperty Name="LuongCu" ColumnName="LuongCu" />
+                <ScalarProperty Name="Manv" ColumnName="Manv" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoginFailLogs">
+            <EntityTypeMapping TypeName="ql_nhanvienModel.LoginFailLog">
+              <MappingFragment StoreEntitySet="LoginFailLogs">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="UserAgent" ColumnName="UserAgent" />
+                <ScalarProperty Name="IpAddress" ColumnName="IpAddress" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="madangnhap" ColumnName="madangnhap" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

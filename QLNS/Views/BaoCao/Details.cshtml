@@ -1,0 +1,85 @@
+﻿@model QLNS.Models.BaoCaoCongViec
+@{
+    ViewBag.Title = "Chi tiết báo cáo";
+}
+
+<h2>Báo cáo: @Model.TieuDe</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <p><strong>Nhân viên:</strong> @Model.NhanVien.hoten</p>
+        <p><strong>Công việc:</strong> @Model.CongViec.tieude</p>
+        <p><strong>Ngày nộp:</strong> @Model.NgayBaoCao]</p>
+        <p><strong>Nội dung:</strong></p>
+        <div class="well">@Html.Raw(Model.NoiDung.Replace("\n", "<br>"))</div>
+
+        @if (Model.TrangThai == "Đã đánh giá")
+        {
+            <div class="alert alert-success">
+                <strong>Đã đánh giá:</strong> @Model.DanhGia (@Model.DiemDanhGia/10)<br />
+                <em>"@Model.NhanXet"</em>
+            </div>
+        }
+    </div>
+</div>
+
+<h4>Minh chứng (@Model.TapTin.Count)</h4>
+<div class="row">
+    @foreach (var f in Model.TapTin)
+    {
+        <div class="col-md-3 text-center mb-3">
+            @if (f.Loai == "Hình ảnh")
+            {
+                <a href="@f.DuongDan" target="_blank">
+                    <img src="@f.DuongDan" class="img-thumbnail" style="height:150px;" />
+                </a>
+            }
+            else
+            {
+                <a href="@f.DuongDan" target="_blank" class="btn btn-sm btn-info">
+                    <i class="fa fa-file"></i> @System.IO.Path.GetFileName(f.DuongDan)
+                </a>
+            }
+            <br /><small>@f.NgayTai.ToString("dd/MM HH:mm")</small>
+        </div>
+    }
+</div>
+
+@if (Model.TrangThai == "Đã nộp")
+{
+    <hr />
+    <h4>Đánh giá báo cáo</h4>
+    <form id="frmDanhGia">
+        <input type="hidden" name="id" value="@Model.MaBaoCao" />
+        <div class="row">
+            <div class="col-md-4">
+                <label>Nhận xét ngắn</label>
+                <input name="danhgia" class="form-control" placeholder="VD: Hoàn thành tốt" />
+            </div>
+            <div class="col-md-2">
+                <label>Điểm (0-10)</label>
+                <input name="diem" type="number" min="0" max="10" step="0.5" class="form-control" value="8" />
+            </div>
+            <div class="col-md-6">
+                <label>Nhận xét chi tiết</label>
+                <textarea name="nhanxet" class="form-control" rows="2"></textarea>
+            </div>
+        </div>
+        <br />
+        <button type="submit" class="btn btn-primary">Gửi đánh giá</button>
+    </form>
+}
+
+@section scripts {
+    <script>
+        $("#frmDanhGia").submit(function (e) {
+            e.preventDefault();
+            $.post("@Url.Action("DanhGia")", $(this).serialize())
+                .done(function () {
+                    alert("Đánh giá thành công!");
+                    location.reload();
+                });
+        });
+    </script>
+}

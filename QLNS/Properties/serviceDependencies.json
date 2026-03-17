@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "secrets1": {
+      "type": "secrets"
+    },
+    "mssql1": {
+      "type": "mssql",
+      "connectionId": "LAPTOP-J4N69Q1T:ANHTHU",
+      "dynamicId": null
+    }
+  }
+}

@@ -1,0 +1,260 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        /* ===== KPI ===== */
+        .kpi-card {
+            position: relative;
+            padding: 24px;
+            border-radius: 18px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            overflow: hidden;
+        }
+
+        .kpi-value {
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        .kpi-label {
+            opacity: .9;
+            font-weight: 600;
+        }
+
+        .kpi-card i {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 48px;
+            opacity: .25;
+        }
+
+        /* ===== CARD ===== */
+        .card-box {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,.08);
+        }
+
+        /* ===== NHÂN VIÊN XUẤT SẮC ===== */
+        .highlight {
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: white;
+        }
+
+        /* ===== QUICK ACTION ===== */
+        .quick-btn {
+            display: block;
+            background: #f4f6fb;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            font-weight: 600;
+            text-decoration: none;
+            color: #333;
+            transition: .2s;
+        }
+
+            .quick-btn:hover {
+                background: #e9edf8;
+                transform: translateY(-3px);
+            }
+
+        canvas {
+            max-height: 280px;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+
+    <!-- ================= KPI ================= -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="kpi-card bg-primary">
+                <div class="kpi-value">@ViewBag.TongNhanVien</div>
+                <div class="kpi-label">Tổng nhân viên</div>
+                <i class="bi bi-people"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card bg-success">
+                <div class="kpi-value">@ViewBag.DangLam</div>
+                <div class="kpi-label">Đang làm việc</div>
+                <i class="bi bi-person-check"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card bg-warning text-dark">
+                <div class="kpi-value">@ViewBag.CVHoanThanh</div>
+                <div class="kpi-label">CV hoàn thành</div>
+                <i class="bi bi-check2-circle"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card bg-danger">
+                <div class="kpi-value">@ViewBag.CVQuaHan</div>
+                <div class="kpi-label">CV quá hạn</div>
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NHÂN VIÊN XUẤT SẮC ================= -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card-box highlight">
+                <h5>🏆 Nhân viên xuất sắc</h5>
+                <h3 class="fw-bold">@ViewBag.TenNVXS</h3>
+                <p class="mb-1">Điểm TB: <b>@ViewBag.DiemTB</b></p>
+                <small>Tháng @ViewBag.CurrentMonth</small>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card-box">
+                        <h6>Tỷ lệ chuyên cần</h6>
+                        <canvas id="attChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-box">
+                        <h6>Công việc đúng hạn</h6>
+                        <canvas id="taskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BIỂU ĐỒ ================= -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card-box">
+                <h6>Phân bổ nhân sự</h6>
+                <canvas id="deptChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card-box">
+                <h6>Tăng trưởng nhân sự</h6>
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= QUICK ACTION ================= -->
+    <div class="row g-3">
+        <div class="col-md-3">
+            <a href="@Url.Action("Index","Employees")" class="quick-btn">
+                👤 Quản lý nhân viên
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="@Url.Action("Index","Tasks")" class="quick-btn">
+                📋 Công việc
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="@Url.Action("Index","Calendar")" class="quick-btn">
+                📆 Lịch làm việc
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="@Url.Action("ChiTietBaoCao","Tasks")" class="quick-btn">
+                📊 Báo cáo
+            </a>
+        </div>
+    </div>
+
+</div>
+
+@section scripts{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Lấy ID canvas chính xác
+        const ctxAtt = document.getElementById('attChart');
+        const ctxTask = document.getElementById('taskChart');
+        const ctxDept = document.getElementById('deptChart');
+        const ctxLine = document.getElementById('lineChart');
+
+        // 1. Tỷ lệ chuyên cần
+        new Chart(ctxAtt, {
+            type: 'doughnut',
+            data: {
+                labels: ['Chuyên cần', 'Vắng'],
+                datasets: [{
+                    // Kiểm tra nếu ViewBag.DangLam = 0 thì tránh lỗi
+                    data: [@ViewBag.ChuyenCan, @(ViewBag.DangLam * 25 - ViewBag.ChuyenCan)],
+                    backgroundColor: ['#36a2eb', '#ff6384']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 2. Công việc đúng hạn
+        new Chart(ctxTask, {
+            type: 'bar',
+            data: {
+                labels: ['Hoàn thành', 'Đúng hạn'],
+                datasets: [{
+                    label: 'Số lượng CV',
+                    data: [@ViewBag.CVHoanThanh, @ViewBag.CVDungHan],
+                    backgroundColor: ['#4facfe', '#ffcd56']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // 3. Phân bổ nhân sự (Dùng Html.Raw để nhận mảng JSON)
+        new Chart(ctxDept, {
+            type: 'pie',
+            data: {
+                labels: @Html.Raw(ViewBag.PhongBanLabels ?? "[]"),
+                datasets: [{
+                    data: @Html.Raw(ViewBag.PhongBanData ?? "[]"),
+                    backgroundColor: ['#667eea','#36a2eb','#ffcd56','#ff6384','#4bc0c0']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // 4. Tăng trưởng nhân sự
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(ViewBag.Thang ?? "[]"),
+                datasets: [{
+                    label: 'Nhân sự',
+                    data: @Html.Raw(ViewBag.SoLuongNhanSu ?? "[]"),
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+}

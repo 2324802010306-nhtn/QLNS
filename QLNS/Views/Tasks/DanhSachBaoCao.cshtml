@@ -1,0 +1,174 @@
+﻿@model IEnumerable<QLNS.Models.ViewModel.BaoCaoItemVM>
+
+@{
+    ViewBag.Title = "Lịch sử báo cáo của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <!-- TITLE -->
+    <div class="text-center mb-4">
+        <h3 class="fw-bold p-3 text-white" style="background: #0d6efd; border-radius: 10px;">
+            <i class="fa fa-history"></i> Lịch sử báo cáo công việc
+        </h3>
+    </div>
+
+    <!-- =====================================
+         BỘ LỌC
+    ====================================== -->
+    <div class="card shadow-sm mb-4" style="border-radius: 12px;">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">
+                <i class="fa fa-filter"></i> Bộ lọc tìm kiếm
+            </h5>
+
+            <form method="get" id="filterForm">
+                <div class="row g-3">
+
+                    <!-- Từ ngày -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Từ ngày</label>
+                        <input type="date" class="form-control" name="from" value="@Request["from"]">
+                    </div>
+
+                    <!-- Đến ngày -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Đến ngày</label>
+                        <input type="date" class="form-control" name="to" value="@Request["to"]">
+                    </div>
+
+                    <!-- Đánh giá -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Đánh giá</label>
+                        <select class="form-select" name="dg">
+                            <option value="">-- Tất cả --</option>
+                            <option value="1" @(Request["dg"] == "1" ? "selected" : "")>Đã đánh giá</option>
+                            <option value="0" @(Request["dg"] == "0" ? "selected" : "")>Chưa đánh giá</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Điểm đánh giá</label>
+                        <select name="diem" class="form-control">
+                            <option value="">-- Tất cả --</option>
+                            <option value="1" @(Request["diem"] == "1" ? "selected" : "")>1</option>
+                            <option value="2" @(Request["diem"] == "2" ? "selected" : "")>2</option>
+                            <option value="3" @(Request["diem"] == "3" ? "selected" : "")>3</option>
+                            <option value="4" @(Request["diem"] == "4" ? "selected" : "")>4</option>
+                            <option value="5" @(Request["diem"] == "5" ? "selected" : "")>5</option>
+                            <option value="6" @(Request["diem"] == "6" ? "selected" : "")>6</option>
+                            <option value="7" @(Request["diem"] == "7" ? "selected" : "")>7</option>
+                            <option value="8" @(Request["diem"] == "8" ? "selected" : "")>8</option>
+                            <option value="9" @(Request["diem"] == "9" ? "selected" : "")>9</option>
+                            <option value="10" @(Request["diem"] == "10" ? "selected" : "")>10</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="btn btn-primary mt-2">
+                            <i class="fa fa-search"></i> Lọc
+                        </button>
+                        <a href="/Tasks/DanhSachBaoCao" class="btn btn-secondary mt-2 ms-2">
+                            <i class="fa fa-refresh"></i> Reset
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================
+         TABLE
+    ====================================== -->
+    <div class="card shadow-sm" style="border-radius: 12px;">
+        <div class="card-body">
+
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th>STT</th>
+                        <th>Người báo cáo</th>
+                        <th>Tiêu đề báo cáo</th>
+                        <th>Ngày nộp</th>
+                        <th>Trạng thái</th>
+                        <th>Điểm</th>
+                        <th>Nhận xét</th>
+                        <th>Xem</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                Không có báo cáo nào.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int stt = 1;
+                        foreach (var item in Model)
+                        {
+                <tr>
+                    <td class="text-center">@(stt++)</td>
+
+                    <!-- NGƯỜI BÁO CÁO -->
+                    <td>@item.NguoiBaoCao</td>
+
+                    <!-- TIÊU ĐỀ -->
+                    <td>@item.TieuDeBaoCao</td>
+
+                    <!-- NGÀY NỘP -->
+                    <td>@item.NgayBaoCao</td>
+
+                    <!-- TRẠNG THÁI -->
+                    <td class="text-center">
+                        <span class="badge bg-@(item.TrangThai == "Đã nộp" ? "success" :
+                            item.TrangThai == "Chưa đánh giá" ? "primary" : "secondary") px-3">
+                            @item.TrangThai
+                        </span>
+                    </td>
+
+                    <!-- ĐIỂM -->
+                    <td class="text-center">
+                        @if (item.Diem == null)
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                        else
+                        {
+                            <strong class="text-success">@item.Diem.Value.ToString("0") / 10</strong>
+                        }
+                    </td>
+
+                    <!-- NHẬN XÉT -->
+                    <td>
+                        @if (string.IsNullOrEmpty(item.NhanXet))
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                        else
+                        {
+                            @item.NhanXet
+                        }
+                    </td>
+
+                    <!-- BUTTON XEM -->
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-info text-white"
+                           href="/Tasks/ChiTietBaoCao/@item.MaBaoCao">
+                            Chi tiết
+                        </a>
+                    </td>
+                </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>

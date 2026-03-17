@@ -1,0 +1,48 @@
+﻿@model QLNS.Models.BaoCaoCongViec
+@{
+    ViewBag.Title = "Báo cáo công việc";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Gửi báo cáo công việc</h2>
+<hr />
+
+@using (Html.BeginForm("Create", "BaoCao", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="row">
+        <div class="col-md-8">
+            <div class="form-group">
+                @Html.LabelFor(m => m.MaCV, "Công việc")
+                @Html.DropDownListFor(m => m.MaCV, (SelectList)ViewBag.MaCV, "-- Chọn công việc --", new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.TieuDe)
+                @Html.TextBoxFor(m => m.TieuDe, new { @class = "form-control", placeholder = "VD: Hoàn thành giao diện login" })
+                @Html.ValidationMessageFor(m => m.TieuDe, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.NoiDung)
+                @Html.TextAreaFor(m => m.NoiDung, new { @class = "form-control", rows = 5 })
+            </div>
+
+            <div class="form-group">
+                <label>Đính kèm minh chứng (ảnh, file...)</label>
+                <div class="form-group">
+                    <label>Đính kèm minh chứng (ảnh, file...)</label>
+                    <input type="file" name="files" multiple class="form-control"
+                           accept="image/*,.pdf,.doc,.docx" />
+                    <small class="text-muted">Tối đa 10MB mỗi file – tối đa 5 file.</small>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                <small class="text-danger">@TempData["Error"]</small>
+                <i class="fa fa-paper-plane"></i> Gửi báo cáo
+            </button>
+            <a href="@Url.Action("Index","CongViec")" class="btn btn-default">Hủy</a>
+        </div>
+    </div>
+}

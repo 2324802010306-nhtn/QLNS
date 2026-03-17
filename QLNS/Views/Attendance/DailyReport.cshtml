@@ -1,0 +1,164 @@
+﻿@using QLNS.Models
+@model IEnumerable<AttendanceViewModel>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    DateTime selectedDate = ViewBag.SelectedDate != null
+        ? DateTime.Parse(ViewBag.SelectedDate.ToString())
+        : DateTime.Today;
+}
+
+<!-- FORM CHỌN NGÀY -->
+<div class="card shadow mb-3">
+    <div class="card-body">
+
+        <form method="get" class="form-inline">
+
+            <label class="mr-2"><b>Chọn ngày:</b></label>
+
+            <input type="date"
+                   name="date"
+                   value="@selectedDate.ToString("yyyy-MM-dd")"
+                   class="form-control mr-2" />
+
+            <button class="btn btn-primary">
+                <i class="fas fa-search"></i> Xem
+            </button>
+
+        </form>
+    </div>
+</div>
+
+
+<div class="card shadow mb-4">
+
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+
+        <h6 class="m-0 font-weight-bold text-primary">
+            <i class="fas fa-calendar-check"></i>
+            Danh sách chấm công ngày:
+            @selectedDate.ToString("dd/MM/yyyy")
+        </h6>
+
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-secondary">
+            Quay lại máy quét
+        </a>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+
+                <thead class="thead-light">
+                    <tr>
+                        <th>Mã NV</th>
+                        <th>Họ tên</th>
+                        <th>Giờ Vào (Check-in)</th>
+                        <th>Giờ Ra (Check-out)</th>
+                        <th>Trạng thái</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                Không có dữ liệu chấm công trong ngày này.
+                            </td>
+                        </tr>
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>NV@(item.MaNV)</strong>
+                            </td>
+
+                            <td>
+                                @item.HoTen
+                            </td>
+
+                            <!-- CHECK IN -->
+                            <td>
+                                @if (item.CheckIn != null)
+                                {
+                                    <span class="text-success">
+                                        @item.CheckIn.Value.ToString("HH:mm:ss")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">--:--:--</span>
+                                }
+                            </td>
+
+                            <!-- CHECK OUT -->
+                            <td>
+                                @if (item.CheckOut != null)
+                                {
+                                    <span class="text-danger">
+                                        @item.CheckOut.Value.ToString("HH:mm:ss")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">--:--:--</span>
+                                }
+                            </td>
+
+                            <!-- TRẠNG THÁI -->
+                            <td>
+                                <span class="badge badge-info p-2"
+                                      style="color:black;font-weight:bold;">
+                                    @item.TrangThai
+                                </span>
+                            </td>
+
+                            <!-- GHI CHÚ -->
+                            <td>
+                                @item.GhiChu
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section scripts {
+
+    <script>
+
+    // Tự động refresh nếu đang xem ngày hôm nay
+    const selectedDate = "@selectedDate.ToString("yyyy-MM-dd")";
+    const today = new Date().toISOString().split('T')[0];
+
+    if (selectedDate === today)
+    {
+        setTimeout(function ()
+        {
+            location.reload();
+        }, 30000);
+    }
+
+    </script>
+
+}

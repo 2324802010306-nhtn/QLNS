@@ -1,0 +1,1027 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var data = (IEnumerable<QLNS.Models.ViewModel.TaskItemVM>)Model;
+    // === PHÂN BIỆT NHÂN VIÊN vs QUẢN LÝ – CHẠY 100% TRÊN C#5 ===
+    bool isQuanLy = false;
+    var user = Session["User"] as dangnhap;
+
+    if (user != null)
+    {
+        using (var db = new ql_nhanvienEntities())
+        {
+            // DÙNG JOIN ĐỂ LẤY CHỨC VỤ – CHẮC CHẮN CÓ DỮ LIỆU
+            var nv = (from n in db.nhanviens
+                      join cv in db.chucvus on n.tenchucvu equals cv.machucvu
+                      where n.madangnhap == user.madangnhap
+                      select new { n, cv.tenchucvu }).FirstOrDefault();
+
+            if (nv != null && nv.tenchucvu != null)
+            {
+                string chucvu = nv.tenchucvu.Trim();
+                if (chucvu == "Quản lý" || chucvu == "Nhân viên" || chucvu == "Admin")
+                {
+                    isQuanLy = true;
+                }
+            }
+        }
+    }
+
+    ViewBag.IsQuanLy = isQuanLy;
+}
+
+@section styles {
+    <style>
+        /* 1. Chữ "Bảng công việc" → đen */
+        header h5, .d-flex h5, h5.m-0.text-primary {
+            color: #000000 !important;
+        }
+
+        /* 2. 3 nút Mới - Đang - Xong → xám nhạt giống hệt nút "Mới" hiện tại */
+        .card-task .chg {
+            color: #adb5bd !important; /* chữ xám nhạt */
+            border-color: #adb5bd !important; /* viền xám nhạt */
+            background-color: transparent !important;
+        }
+
+            .card-task .chg:hover {
+                background-color: #adb5bd !important; /* hover thì nền xám */
+                color: #ffffff !important; /* chữ trắng */
+            }
+
+        /* 3. Nút báo cáo (có máy bay) → xanh đậm đẹp */
+        .card-task .report-btn {
+            background-color: #009933 !important; /* xanh Bootstrap primary */
+            border-color: #009933 !important;
+            color: #fff !important;
+        }
+
+        /* Làm đẹp offcanvas giao việc */
+        #ocCreate .offcanvas-body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        #ocCreate .form-label.fw-600 {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        #ocCreate .nav-pills .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        #ocCreate select[multiple] {
+            border: 2px solid #ced4da;
+            background-color: white;
+        }
+
+            #ocCreate select[multiple]:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+            }
+
+        .card-task .report-btn:hover {
+            background-color: #0b5ed7 !important;
+            border-color: #0a58ca !important;
+        }
+
+        .kanban {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 16px;
+            margin-top: 1rem;
+        }
+
+        .kcol {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 12px;
+            min-height: 60vh;
+            box-shadow: 0 1px 3px rgba(0,0,0,.1);
+        }
+
+            .kcol h6 {
+                font-weight: 700;
+                margin: 0 8px 12px;
+                font-size: 1.1rem;
+                color: #1f2937;
+            }
+
+        .card-task {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+            .card-task:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0,0,0,.15);
+                border-color: #3b82f6;
+            }
+
+        .badge-pri {
+            font-size: .75rem;
+            font-weight: 600;
+        }
+
+        .muted {
+            font-size: .8rem;
+            color: #6b7280;
+        }
+        /* ------------------------------------------------------------------ */
+        /* 1. CSS cho Khung Bao Bọc và Thanh Cuộn (Theo yêu cầu trước) */
+        /* ------------------------------------------------------------------ */
+        .thong-bao-container {
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 20px;
+            max-height: 150px; /* Giới hạn chiều cao */
+            overflow-y: auto; /* Thêm thanh cuộn dọc */
+            overflow-x: hidden;
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* 2. CSS cho Từng Mục Thông Báo (Căn chỉnh nội dung và nút) */
+        /* ------------------------------------------------------------------ */
+        .thong-bao-item {
+            /* Sử dụng Flexbox để căn chỉnh nội dung và các nút trên cùng một hàng */
+            display: flex;
+            align-items: center; /* Căn giữa theo chiều dọc */
+            justify-content: space-between; /* Đẩy nội dung và nút ra hai đầu */
+            padding: 5px 0;
+            border-bottom: 1px dashed #f0f0f0; /* Đường phân cách giữa các thông báo */
+        }
+
+            /* Lược bỏ đường gạch dưới cho thông báo cuối cùng */
+            .thong-bao-item:last-child {
+                border-bottom: none;
+            }
+
+        /* Kiểu dáng cho phần trạng thái (Sắp hết hạn) */
+        .thong-bao-trang-thai {
+            font-size: 0.75em;
+            font-weight: bold;
+            color: orange;
+            margin-left: 10px;
+            margin-right: auto; /* Đẩy khu vực nút sang phải */
+            min-width: 80px; /* Giữ độ rộng tối thiểu */
+            text-align: center;
+        }
+
+        /* Khu vực chứa các nút */
+        .thong-bao-actions button {
+            margin-left: 5px; /* Khoảng cách giữa các nút */
+            font-size: 0.8em;
+            padding: 3px 8px;
+            cursor: pointer;
+        }
+
+        .btn-dismiss {
+            background-color: #f8f9fa; /* Màu nền nhẹ cho nút "Đã xem" */
+            color: #6c757d;
+            border: 1px solid #ced4da;
+        }
+
+        .btn-action {
+            background-color: #007bff; /* Màu xanh nổi bật cho nút "Xử lý ngay" */
+            color: white;
+            border: none;
+        }
+
+        /* scroll nhỏ và đẹp */
+        .reminder-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .reminder-box::-webkit-scrollbar-thumb {
+            background: #b3b3b3;
+            border-radius: 4px;
+        }
+        /* CSS để tạo hiệu ứng chuyển động mượt mà khi tô màu */
+        .card-task {
+            transition: box-shadow 0.5s ease-in-out, background-color 0.5s ease-in-out;
+        }
+
+        /* Thiết lập khung Kanban dàn hàng ngang và giới hạn chiều cao tổng thể */
+        .kanban {
+            display: flex; /* Chuyển từ grid sang flex để kiểm soát chiều cao tốt hơn */
+            gap: 16px;
+            margin-top: 1rem;
+            height: calc(100vh - 250px); /* Chiều cao cố định bằng chiều cao màn hình trừ đi header/filter */
+            align-items: stretch;
+        }
+
+        /* Định dạng từng cột */
+        .kcol {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 12px;
+            flex: 1; /* Chia đều 4 cột */
+            min-width: 250px;
+            display: flex;
+            flex-direction: column; /* Để tiêu đề ở trên, danh sách ở dưới */
+            box-shadow: 0 1px 3px rgba(0,0,0,.1);
+        }
+
+        /* PHẦN QUAN TRỌNG: Tạo khu vực cuộn cho danh sách card công việc */
+        .kanban-list-wrapper {
+            flex-grow: 1;
+            overflow-y: auto; /* Kích hoạt thanh cuộn dọc */
+            overflow-x: hidden;
+            padding-right: 5px; /* Khoảng cách cho thanh cuộn */
+        }
+
+            /* Làm đẹp thanh cuộn cho giống với phần Reminder bạn đã có */
+            .kanban-list-wrapper::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .kanban-list-wrapper::-webkit-scrollbar-thumb {
+                background: #b3b3b3;
+                border-radius: 4px;
+            }
+    </style>
+
+
+}
+
+<!-- ==================== BỘ LỌC ==================== -->
+@using (Html.BeginForm("Index", "Tasks", FormMethod.Get, new { @class = "card p-3 mb-4 bg-light shadow-sm" }))
+{
+    <div class="row g-2 align-items-end">
+        <div class="col-md-2">
+            @Html.DropDownList("trangthai", ViewBag.trangthai as SelectList, "Tất cả trạng thái", new { @class = "form-select form-select-sm" })
+        </div>
+        <div class="col-md-2">
+            @Html.DropDownList("mucdouutien", ViewBag.mucdouutien as SelectList, "Tất cả ưu tiên", new { @class = "form-select form-select-sm" })
+        </div>
+        <div class="col-md-2">
+            @Html.DropDownList("loaicv", ViewBag.loaicv as SelectList, "Tất cả loại", new { @class = "form-select form-select-sm" })
+        </div>
+        <div class="col-md-2">
+            @Html.DropDownList("manv", ViewBag.manv as SelectList, "Tất cả nhân viên", new { @class = "form-select form-select-sm" })
+        </div>
+        <div class="col-md-1">
+            <input type="date" name="from" value="@ViewBag.from" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-1">
+            <input type="date" name="to" value="@ViewBag.to" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-1">
+            <input type="text" name="search" value="@ViewBag.search" class="form-control form-control-sm" placeholder="Tìm..." />
+        </div>
+        <div class="col-md-1 d-flex gap-1">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Lọc</button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm">Xóa</a>
+        </div>
+    </div>
+}
+
+<!-- ==================== HEADER ==================== -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="m-0 text-primary">Bảng công việc</h5>
+    <button class="btn btn-success" data-bs-toggle="offcanvas" data-bs-target="#ocCreate">
+        <i class="fa fa-plus"></i> Giao việc
+    </button>
+</div>
+
+<!-- Khung nhắc nhở công việc quá hạn / sắp hạn -->
+<div class="mb-3 mt-4">
+    @if (ViewBag.Reminders != null && ((IEnumerable<dynamic>)ViewBag.Reminders).Any())
+    {
+        <div class="thong-bao-container">
+            @foreach (var r in ViewBag.Reminders)
+            {
+                bool isOverdue = r.TrangThai == "Quá hạn";
+                string statusText = isOverdue ? "Quá hạn" : "Sắp hết hạn";
+                string textColor = isOverdue ? "text-danger" : "text-warning";
+
+                <div class="thong-bao-item" data-id="@r.MaCV">
+
+                    <div class="d-flex align-items-center me-3">
+                        <span class="badge bg-@(isOverdue ? "danger" : "warning") me-2">
+                            @(isOverdue ? "!" : "⚠️")
+                        </span>
+                        <span class="thong-bao-content fw-bold @textColor action-focus-task"
+                              data-id="@r.MaCV"
+                              style="min-width: 150px; cursor: pointer;">
+                            @r.TenCV
+                        </span>
+                    </div>
+
+                    <div class="thong-bao-trang-thai">
+                        @statusText (@(r.SoNgayConLai ?? 0) ngày)
+                    </div>
+
+                    <div class="thong-bao-actions">
+                        <button class="btn btn-sm btn-dismiss action-dismiss" data-id="@r.MaCV">
+                            Đã xem
+                        </button>
+                        <button class="btn btn-sm btn-action action-goto-detail"
+                                data-id="@r.MaCV"
+                                data-bs-toggle="modal"
+                                data-bs-target="#taskDetailModal">
+                            Xử lý ngay
+                        </button>
+                    </div>
+
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fa fa-check-circle"></i> Tuyệt vời! Bạn không có công việc nào sắp hết hạn trong danh sách.
+        </div>
+    }
+</div>
+
+<!-- ==================== KANBAN BOARD ==================== -->
+<div class="kanban">
+    @foreach (var status in new[] { "Chưa làm", "Đang làm", "Hoàn thành", "Đã giao" })
+    {
+        var items = data.Where(x => x.trangthai == status).OrderBy(x => x.thoigian_kt);
+        <div class="kcol">
+            <h6>@status <span class="badge bg-secondary">@items.Count()</span></h6>
+
+            <div class="kanban-list-wrapper">
+                @foreach (var t in items)
+                {
+                    @RenderTaskCard(t)
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<!-- ==================== HELPER RENDER CARD (ĐÃ SỬA 100% CHO C# 5) ==================== -->
+@helper RenderTaskCard(QLNS.Models.ViewModel.TaskItemVM t)
+{
+    string han = "—";
+    if (t.thoigian_kt.HasValue)
+    {
+        han = t.thoigian_kt.Value.ToString("dd/MM");
+    }
+
+    string nguoiNhan = string.IsNullOrWhiteSpace(t.nguoinhan) ? "Chưa giao" : t.nguoinhan;
+    string priColor = "secondary";
+
+    if (t.mucdo_uutien == "Cao") { priColor = "warning"; }
+    else if (t.mucdo_uutien == "Trung bình") { priColor = "primary"; }
+    else if (t.mucdo_uutien == "Thấp") { priColor = "info"; }
+
+    <div class="card-task" data-bs-toggle="modal" data-bs-target="#taskDetail" data-id="@t.macv">
+        <div class="fw-semibold text-dark">@Html.Raw(Html.Encode(t.tieude))</div>
+        <div class="mt-1 small text-success">
+            <i class="fa fa-user"></i> <strong>@Html.Raw(Html.Encode(nguoiNhan))</strong>
+        </div>
+        <div class="d-flex justify-content-between mt-2 align-items-center">
+            <span class="badge bg-@priColor badge-pri">@t.mucdo_uutien</span>
+            <small class="muted">Hạn: @han</small>
+        </div>
+        <div class="mt-2">
+            <input type="range" min="0" max="100" value="@t.tiendo" data-id="@t.macv" class="form-range form-range-sm updProgress" />
+            <!--<small class="d-block text-center muted">@t.tiendo %</small> -->
+        </div>
+        <div class="mt-2 btn-group btn-group-sm w-100" role="group">
+            <button class="btn btn-outline-secondary chg" data-id="@t.macv" data-st="Chưa làm">Mới</button>
+            <button class="btn btn-outline-warning chg" data-id="@t.macv" data-st="Đang làm">Đang</button>
+            <button class="btn btn-outline-success chg" data-id="@t.macv" data-st="Hoàn thành">Xong</button>
+            <button class="btn btn-info text-white report-btn" data-id="@t.macv" data-bs-toggle="modal" data-bs-target="#reportModal">
+                <i class="fa fa-paper-plane"></i>
+            </button>
+            @* CHỈ NHÂN VIÊN MỚI ĐƯỢC BÁO CÁO *@
+            @if (!(ViewBag.IsQuanLy == true))
+            {
+                <button class="btn btn-success report-btn" data-id="@t.macv" data-bs-toggle="modal" data-bs-target="#reportModal" title="Báo cáo công việc">
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+            }
+
+            @if (ViewBag.IsQuanLy == true)
+            {
+                <button class="btn btn-primary btn-show-report"
+                        data-task="@t.macv"
+                        title="Xem báo cáo công việc">
+                    <i class="fa fa-list-alt"></i>
+                </button>
+            }
+        </div>
+    </div>
+}
+
+<!-- ==================== MODAL CHI TIẾT ==================== -->
+<div class="modal fade" id="taskDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content border-0 shadow rounded-3">
+            <div class="modal-header bg-primary text-white">
+                <h6 class="modal-title fw-bold">Chi tiết công việc</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-3" id="detailContent">
+                <div class="text-center py-4">
+                    <div class="spinner-border spinner-border-sm text-primary"></div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+@if (Session["Role"] != null &&
+    (Session["Role"].ToString() == "Admin" || Session["Role"].ToString() == "Quản lý"))
+{
+    <!-- Offcanvas tạo/giao việc -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="ocCreate" style="width:520px">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Giao việc</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            @Html.AntiForgeryToken()
+
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-long" type="button">
+                        Dài hạn
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-shift" type="button">
+                        Chia ca (Part-time)
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content pt-3">
+
+                <!-- DÀI HẠN -->
+                <div class="tab-pane fade show active" id="tab-long">
+                    <div class="mb-2">
+                        <label class="form-label">Tiêu đề</label>
+                        <input id="cv_title" class="form-control" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Mô tả</label>
+                        <textarea id="cv_desc" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col">
+                            <label>Bắt đầu</label>
+                            <input id="cv_bd" type="datetime-local" class="form-control" />
+                        </div>
+                        <div class="col">
+                            <label>Kết thúc</label>
+                            <input id="cv_kt" type="datetime-local" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mb-2 mt-2">
+                        <label>Mức độ</label>
+                        <select id="cv_priority" class="form-select">
+                            <option>Thấp</option>
+                            <option selected>Trung bình</option>
+                            <option>Cao</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Gắn vào lịch (tuỳ chọn)</label>
+                        <select id="cv_malv" class="form-select"></select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Giao cho</label>
+                        <select id="cv_emps" multiple class="form-select"></select>
+                    </div>
+
+                    <div id="msgLong" class="alert d-none mt-3"></div>
+
+                    <button id="btnCreateLong" class="btn btn-primary w-100 mt-2">
+                        Tạo công việc dài hạn
+                    </button>
+                </div>
+
+                <!-- CHIA CA -->
+                <div class="tab-pane fade" id="tab-shift">
+                    <div class="mb-2">
+                        <label class="form-label">Tiêu đề</label>
+                        <input id="ca_title" class="form-control" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Mô tả</label>
+                        <textarea id="ca_desc" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col">
+                            <label>Từ ngày</label>
+                            <input id="ca_from" type="date" class="form-control" />
+                        </div>
+                        <div class="col">
+                            <label>Đến ngày</label>
+                            <input id="ca_to" type="date" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mt-2">
+                        <div class="col">
+                            <label>Giờ bắt đầu</label>
+                            <input id="ca_gbd" type="time" class="form-control" />
+                        </div>
+                        <div class="col">
+                            <label>Giờ kết thúc</label>
+                            <input id="ca_gkt" type="time" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <label>Ngày trong tuần</label>
+                        <div class="d-flex flex-wrap gap-2 mt-1">
+                            <label class="form-check"><input class="form-check-input dow" type="checkbox" value="1"> T2</label>
+                            <label class="form-check"><input class="form-check-input dow" type="checkbox" value="2"> T3</label>
+                            <label class="form-check"><input class="form-check-input dow" type="checkbox" value="3"> T4</label>
+                            <label class="form-check"><input class="form-check-input dow" type="checkbox" value="4"> T5</label>
+                            <label class="form-check"><input class="form-check-input dow" type="checkbox" value="5"> T6</label>
+                            <label class="form-check"><input class="form-check-input dow" type="checkbox" value="6"> T7</label>
+                            <label class="form-check"><input class="form-check-input dow" type="checkbox" value="0"> CN</label>
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <label>Giao cho</label>
+                        <select id="ca_emps" multiple class="form-select"></select>
+                    </div>
+
+                    <div id="msgShift" class="alert d-none mt-3"></div>
+
+                    <button id="btnCreateShift" class="btn btn-outline-primary w-100 mt-3">
+                        Tạo ca
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+<!-- ==================== MODAL BÁO CÁO ==================== -->
+<div class="modal fade" id="reportModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="formReportTask">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">Báo cáo công việc</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="macv" id="report_macv" />
+                    <div class="mb-3">
+                        <label class="form-label">Tiêu đề báo cáo <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" name="tieude" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nội dung</label>
+                        <textarea class="form-control" name="noidung" rows="4"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">File đính kèm (PDF, hình ảnh, Word ≤ 5MB)</label>
+                        <input type="file" class="form-control" name="file" accept=".pdf,.jpg,.jpeg,.png,.docx" />
+                    </div>
+                </div>
+                <!-- THÊM DÒNG NÀY -->
+                <div id="report_msg" class="alert d-none mt-3"></div>
+                <!-- KẾT THÚC THÊM -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Gửi báo cáo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+    $(function () {
+
+        // ---------- helpers ----------
+        function showMsg($el, ok, text) {
+            $el.removeClass("d-none alert-success alert-danger")
+                .addClass(ok ? "alert alert-success" : "alert alert-danger")
+                .text(text || "");
+            if (ok) setTimeout(() => location.reload(), 900);
+        }
+        function token() { return $('input[name="__RequestVerificationToken"]').val(); }
+
+        // ---------- Load dropdowns ----------
+        function loadOptions() {
+            $.getJSON('@Url.Action("EmployeeOptions", "Tasks")', function (d) {
+                const opts = (d || []).map(x => `<option value="${x.manv}">${x.hoten}</option>`).join("");
+                $("#cv_emps,#ca_emps").html(opts || "<option disabled>Chưa có nhân viên</option>");
+            }).fail(function () {
+                $("#cv_emps,#ca_emps").html("<option disabled>Lỗi tải nhân viên</option>");
+            });
+
+            $.getJSON('@Url.Action("LichOptions", "Tasks")', function (d) {
+                const opts = (d || []).map(x => `<option value="${x.malv}">${x.tieude}</option>`).join("");
+                $("#cv_malv").html(`<option value="0">(Tự tạo lịch)</option>` + (opts || ""));
+            }).fail(function () {
+                $("#cv_malv").html('<option value="0">(Tự tạo lịch)</option>');
+            });
+        }
+        loadOptions();
+
+         // ---------- CLICK CARD → LOAD CHI TIẾT ----------
+    $(document).on("click", ".card-task", function (e) {
+        if ($(e.target).closest('.btn, input, a').length) return; // ignore button clicks
+
+        const macv = $(this).data("id");
+        if (!macv) return alert("Không có mã công việc!");
+
+        const $content = $("#detailContent");
+        $content.html(`<div class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div></div>`);
+        $("#taskDetailModal").modal("show");
+
+        $.get('@Url.Action("GetTaskDetail", "Tasks")', { macv: macv })
+            .done(function (data) {
+                if (!data) {
+                    $content.html('<p class="text-danger text-center">Không tìm thấy dữ liệu công việc.</p>');
+                    return;
+                }
+
+                const priorityColor =
+                    (data.mucdo_uutien === 'Cao') ? 'danger' :
+                    (data.mucdo_uutien === 'Trung bình') ? 'warning' :
+                    (data.mucdo_uutien === 'Thấp') ? 'primary' : 'secondary';
+
+                const motaHtml = data.mota ? data.mota.replace(/\n/g, '<br>') : '<em>Chưa có mô tả</em>';
+                const nguoinhan = data.nguoinhan_danhsach || 'Chưa giao';
+                const nguoigiao = data.nguoigiao_hoten || 'Không rõ';
+                const tieude = data.tieude || '—';
+                const tiendo = data.tiendo || 0;
+                const han = data.thoigian_kt || 'Không có hạn';
+
+                const html = `
+                    <div class="small">
+                        <div class="mb-2"><strong>Tiêu đề:</strong> ${$.escapeHtml(tieude)}</div>
+                        <div class="mb-2 text-muted">${motaHtml}</div>
+                        <hr class="my-2">
+                        <div class="mb-1"><strong>Người giao:</strong> ${$.escapeHtml(nguoigiao)}</div>
+                        <div class="mb-1"><strong>Giao cho:</strong> ${$.escapeHtml(nguoinhan)}</div>
+                        <div class="mb-2">
+                            <strong>Mức độ:</strong>
+                            <span class="badge bg-${priorityColor} ms-1">${data.mucdo_uutien || 'Thấp'}</span>
+                        </div>
+                        <div class="mb-2">
+                            <strong>Hạn:</strong> <span class="fw-600">${han}</span>
+                        </div>
+                        <div class="mb-2">
+                            <strong>Tiến độ:</strong>
+                            <div class="progress mt-1" style="height:6px;">
+                                <div class="progress-bar ${tiendo >= 100 ? 'bg-success' : 'bg-primary'}" style="width:${tiendo}%"></div>
+                            </div>
+                            <small class="text-muted float-end mt-1">${tiendo}%</small>
+                        </div>
+                    </div>`;
+                $content.html(html);
+            })
+            .fail(function () {
+                $content.html('<p class="text-danger text-center">Lỗi tải dữ liệu.</p>');
+            });
+    });
+
+        // ---------- TẠO CÔNG VIỆC DÀI HẠN ----------
+        $("#btnCreateLong").on("click", function () {
+            const payload = {
+                __RequestVerificationToken: token(),
+                tieude: $("#cv_title").val(),
+                mota: $("#cv_desc").val(),
+                bd: $("#cv_bd").val(),
+                kt: $("#cv_kt").val(),
+                mucdouutien: $("#cv_priority").val(),
+                malv: parseInt($("#cv_malv").val() || "0", 10) || 0,
+                nhanviens: $("#cv_emps").val() || []
+            };
+            if (!payload.tieude) { showMsg($("#msgLong"), false, "Thiếu tiêu đề."); return; }
+
+            $.ajax({
+                url: '@Url.Action("CreateTask", "Tasks")',
+                type: 'POST',
+                data: payload,
+                traditional: true, // cho array nhanviens gửi đúng
+                headers: { 'RequestVerificationToken': token() }
+            })
+            .done(function (r) {
+                showMsg($("#msgLong"), r.ok, r.msg || (r.ok ? "Tạo thành công" : "Tạo thất bại"));
+            })
+            .fail(function () {
+                showMsg($("#msgLong"), false, "Không gọi được máy chủ");
+            });
+        });
+
+        // ---------- TẠO CA (CHIA CA) ----------
+        $("#btnCreateShift").on("click", function () {
+            const payload = {
+                __RequestVerificationToken: token(),
+                tieude: $("#ca_title").val(),
+                mota: $("#ca_desc").val(),
+                fromDate: $("#ca_from").val(),
+                toDate: $("#ca_to").val(),
+                gioBd: $("#ca_gbd").val(),
+                gioKt: $("#ca_gkt").val(),
+                daysOfWeek: $(".dow:checked").map((i, e) => $(e).val()).get(),
+                nhanviens: $("#ca_emps").val() || []
+            };
+
+            if (!payload.fromDate || !payload.toDate || !payload.gioBd || !payload.gioKt) {
+                showMsg($("#msgShift"), false, "Điền đủ ngày & giờ."); return;
+            }
+            if (!payload.nhanviens || payload.nhanviens.length === 0) {
+                showMsg($("#msgShift"), false, "Chọn ít nhất 1 nhân viên."); return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("CreateShiftTask", "Tasks")',
+                type: 'POST',
+                data: payload,
+                traditional: true,
+                headers: { 'RequestVerificationToken': token() }
+            })
+            .done(function (r) {
+                showMsg($("#msgShift"), r.ok, r.msg || (r.ok ? "Tạo ca thành công" : "Tạo ca thất bại"));
+            })
+            .fail(function () {
+                showMsg($("#msgShift"), false, "Không gọi được máy chủ");
+            });
+        });
+
+        // ---------- CẬP NHẬT TRẠNG THÁI / TIẾN ĐỘ ----------
+        $(document).on("click", ".chg", function () {
+            const macv = $(this).data("id"), trangthai = $(this).data("st");
+            $.post('@Url.Action("UpdateStatus", "Tasks")', { macv: macv, trangthai: trangthai })
+                .done(() => location.reload())
+                .fail(() => alert("Cập nhật thất bại"));
+        });
+        $(document).on("change", ".updProgress", function () {
+            const macv = $(this).data("id"), tiendo = $(this).val();
+            $.post('@Url.Action("UpdateStatus", "Tasks")', { macv: macv, tiendo: tiendo })
+                .fail(() => console.error("Không cập nhật tiến độ"));
+        });
+
+        // ---------- BÁO CÁO CÔNG VIỆC (modal) ----------
+        // khi mở modal báo cáo, gán macv
+        $(document).on("click", ".report-btn", function () {
+    const $card = $(this).closest('.card-task');
+    const macv = $card.data("id");
+    const tieudeCV = $card.find('.fw-semibold.text-dark').text().trim(); // lấy tiêu đề công việc
+
+    $("#report_macv").val(macv || "");
+    $('[name="tieude"]').val(tieudeCV);        // TỰ ĐỘNG ĐIỀN TIÊU ĐỀ
+    $('[name="noidung"]').val("");             // để trống nội dung
+    $('[name="file"]').val("");                // xóa file cũ
+      //Reset thông báo
+    $("#report_msg").addClass("d-none").removeClass("alert-success alert-danger").text("");
+
+    $("#reportModal").modal("show");
+});
+
+        // submit formReportTask
+        $("#formReportTask").on("submit", function (e) {
+            e.preventDefault();
+            const macv = $("#report_macv").val();
+            const title = $('[name="tieude"]').val().trim();
+            const content = $('[name="noidung"]').val().trim();
+
+            const fd = new FormData(this); // Tạo cái "túi" để đựng dữ liệu + file
+            const token = $('input[name="__RequestVerificationToken"]').val();
+            fd.append("__RequestVerificationToken", token);
+
+            if (!title) {
+                showMsg($("#report_msg"), false, "Vui lòng nhập tiêu đề báo cáo!");
+                return;
+            }
+
+            const fileInput = $('[name="file"]')[0];
+            if (fileInput?.files?.[0] && fileInput.files[0].size > 5 * 1024 * 1024) {
+                showMsg($("#report_msg"), false, "File quá lớn! Tối đa 5MB.");
+                return;
+            }
+
+
+
+            $.ajax({
+                url: '@Url.Action("ReportTask", "Tasks")',
+                type: 'POST',
+                data: fd,
+                contentType: false,    // ✔ BẮT BUỘC
+                processData: false,    // ✔ BẮT BUỘC
+                enctype: "multipart/form-data",
+                xhrFields: {
+                    withCredentials: true  // BẮT BUỘC: giữ cookie session khi gửi file
+                },
+                headers: {
+                    // Gửi token bằng header (cách chắc chắn nhất khi dùng FormData)
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                timeout: 3000
+            })
+
+            .done(function (r) {
+                if (r && r.ok === true) {
+                    showMsg($("#report_msg"), true, r.msg || "Báo cáo đã được gửi thành công!");
+                    setTimeout(() => {
+                        $("#reportModal").modal("hide");
+                        location.reload();
+                    }, 1200);
+                } else {
+                    showMsg($("#report_msg"), false, r?.msg || "Gửi báo cáo thất bại!");
+                }
+            })
+                .fail(function (xhr, status) {
+                    // CHỈ VÀO ĐÂY KHI THỰC SỰ LỖI MẠNG HOẶC SERVER CHẾT
+                    let msg = "Lỗi kết nối đến server!";
+                    if (status === "timeout") msg = "Kết nối quá chậm, vui lòng thử lại!";
+                    if (xhr.status === 0) msg = "Không kết nối được internet!";
+
+                    showMsg($("#report_msg"), false, msg);
+                });
+        });
+
+        // bảo vệ
+        if (!$.escapeHtml) {
+            $.escapeHtml = function (text) {
+                return $('<div/>').text(text).html();
+            };
+        }
+
+    }); // end ready
+    // ---------- HÀNH ĐỘNG CÁC NÚT TRÊN KHUNG NHẮC NHỞ ----------
+$(function () {
+
+    // Hàm tải danh sách ID đã bị ẩn khỏi localStorage
+    function getDismissedTasks() {
+        const dismissed = localStorage.getItem('dismissedTasks');
+        return dismissed ? JSON.parse(dismissed) : [];
+    }
+
+    // Hàm lưu danh sách ID đã bị ẩn vào localStorage
+    function saveDismissedTasks(tasks) {
+        localStorage.setItem('dismissedTasks', JSON.stringify(tasks));
+    }
+
+    // === 1. LỌC VÀ ẨN CÁC NHẮC NHỞ ĐÃ XEM KHI TẢI TRANG ===
+    function filterDismissedReminders() {
+        const dismissedIds = getDismissedTasks();
+        if (dismissedIds.length === 0) return;
+
+        let remainingReminders = 0;
+        $(".thong-bao-item").each(function() {
+            const macv = $(this).data("id");
+            if (dismissedIds.includes(macv)) {
+                // Ẩn nhắc nhở đã bị lưu trong localStorage
+                $(this).hide();
+            } else {
+                remainingReminders++;
+            }
+        });
+
+        // Nếu không còn nhắc nhở nào, ẩn luôn khung bao bọc
+        if (remainingReminders === 0) {
+             $(".thong-bao-container").remove();
+             // Hiển thị thông báo "Tuyệt vời"
+             // Đảm bảo bạn có một div rỗng có id="taskReminder" hoặc thay thế logic phù hợp
+        }
+    }
+
+    // Chạy lọc ngay khi DOM sẵn sàng
+    filterDismissedReminders();
+
+
+    // ---------- 2. HÀNH ĐỘNG CÁC NÚT TRÊN KHUNG NHẮC NHỞ ----------
+
+    // Nút "Đã xem" (Ẩn và Lưu trạng thái vào localStorage)
+    $(document).on("click", ".action-dismiss", function (e) {
+        e.stopPropagation();
+        const $item = $(this).closest('.thong-bao-item');
+        const macv = $item.data("id");
+
+        // 1. Lưu macv vào localStorage
+        const dismissedIds = getDismissedTasks();
+        if (!dismissedIds.includes(macv)) {
+            dismissedIds.push(macv);
+            saveDismissedTasks(dismissedIds);
+        }
+
+        // 2. Ẩn khỏi DOM (giữ nguyên logic cũ)
+        $item.fadeOut(300, function() {
+            $(this).remove();
+
+            // Cập nhật giao diện nếu hết nhắc nhở
+            const $container = $(".thong-bao-container");
+            if ($container.children(':visible').length === 0) {
+                 $container.remove();
+                 // Logic hiển thị thông báo "Tuyệt vời!"
+            }
+        });
+    });
+
+    // 3. Nút "Xử lý ngay" (Giữ nguyên logic cuộn và mở modal)
+    $(document).on("click", ".action-goto-detail", function (e) {
+        e.stopPropagation(); // Ngăn chặn sự kiện click lan truyền
+
+        const macv = $(this).data("id");
+        if (!macv) return alert("Không có mã công việc (ID)!");
+
+        // 1. Tìm card công việc tương ứng trong Kanban
+        const $targetCard = $(".card-task[data-id='" + macv + "']");
+
+        if ($targetCard.length) {
+            // Kích hoạt logic load chi tiết đã có (mở modal)
+            $targetCard.trigger("click");
+
+            // 2. THỰC HIỆN CUỘN (SCROLL) TỚI VỊ TRÍ CARD
+            const cardOffsetTop = $targetCard.offset().top;
+            const offsetToScroll = cardOffsetTop - 120;
+
+            $('html, body').animate({
+                scrollTop: offsetToScroll
+            }, 800, 'swing');
+
+        } else {
+            // Xử lý khi không tìm thấy card
+            const $content = $("#detailContent");
+            $content.html(`<div class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div></div>`);
+            $("#taskDetailModal").modal("show");
+
+            // Gọi AJAX load chi tiết thủ công
+            $.get('@Url.Action("GetTaskDetail", "Tasks")', { macv: macv })
+                .done(function (data) {
+                     // ... (logic hiển thị chi tiết)
+                })
+                .fail(function () {
+                    $content.html('<p class="text-danger text-center">Lỗi tải dữ liệu chi tiết.</p>');
+                });
+        }
+    });
+    // chi tiết báo cáo
+    $(document).on("click", ".btn-show-report", function () {
+
+        var idTask = $(this).data("task");
+
+        $.ajax({
+            url: "/Tasks/ChiTietBaoCaoTheoTask",
+            type: "GET",
+            data: { idTask: idTask },
+            success: function (res) {
+
+                // Nếu không có báo cáo → show toast
+                if (res.status === "no_report") {
+                    showToast(res.message);
+                    return;
+                }
+
+                // Nếu có → chuyển trang
+                if (res.status === "redirect") {
+                    window.location.href = res.url;
+                }
+            },
+            error: function () {
+                showToast("Lỗi khi tải báo cáo.");
+            }
+        });
+    });
+
+    function showToast(message) {
+        var toast = `
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 2000;">
+        <div class="toast align-items-center text-bg-warning border-0 show" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">${message}</div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>`;
+
+        $("body").append(toast);
+
+        setTimeout(() => {
+            $(".toast").fadeOut(500, function () { $(this).remove(); });
+        }, 3000);
+    }
+});
+    </script>
+}

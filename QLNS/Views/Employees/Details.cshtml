@@ -1,0 +1,59 @@
+﻿@model QLNS.Models.EmployeeDetailVM
+@{
+    ViewBag.Title = "Hồ sơ nhân viên";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-xl-6">
+            <!-- Card chính -->
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">Hồ sơ nhân viên</h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row g-4">
+                        <div class="col-sm-5 fw-bold text-muted">Mã NV</div>
+                        <div class="col-sm-7 fs-5">@Model.MaNV</div>
+
+                        <div class="col-sm-5 fw-bold text-muted">Họ tên</div>
+                        <div class="col-sm-7 fs-5 fw-semibold">@Model.Hoten</div>
+
+                        <div class="col-sm-5 fw-bold text-muted">Email</div>
+                        <div class="col-sm-7">@Model.Email</div>
+
+                        <div class="col-sm-5 fw-bold text-muted">SĐT</div>
+                        <div class="col-sm-7">@Model.Sdt</div>
+
+                        <div class="col-sm-5 fw-bold text-muted">Địa chỉ</div>
+                        <div class="col-sm-7">@Model.Diachi</div>
+
+                        <div class="col-sm-5 fw-bold text-muted">Chức vụ</div>
+                        <div class="col-sm-7">
+                            <span class="badge bg-success fs-6 px-3 py-2">@Model.TenChucVu</span>
+                        </div>
+
+                        <div class="col-sm-5 fw-bold text-muted">Trạng thái</div>
+                        <div class="col-sm-7">
+                            @if (Model.TrangThai == "Đang làm")
+                            {
+                                <span class="badge bg-success fs-6 px-3 py-2">Đang làm</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary fs-6 px-3 py-2">@Model.TrangThai</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-lg px-5">
+                            Quay lại danh sách
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

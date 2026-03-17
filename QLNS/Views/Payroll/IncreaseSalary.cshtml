@@ -1,0 +1,37 @@
+﻿@model QLNS.Models.NhanVienLuong
+
+<h4>TĂNG LƯƠNG NHÂN VIÊN</h4>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="Manv" value="@Model.Manv" />
+
+    <div class="mb-2">
+        <label>Nhân viên</label>
+        <input class="form-control" value="@Model.nhanvien.hoten" disabled />
+    </div>
+
+    <div class="mb-2">
+        <label>Lương hiện tại</label>
+        <input class="form-control" value="@Model.LuongCoBan.ToString("N0")" disabled />
+    </div>
+
+    <div class="mb-2">
+        <label>Lương mới</label>
+        <input name="LuongMoi" class="form-control" required />
+    </div>
+
+    <div class="mb-2">
+        <label>Ngày áp dụng</label>
+        <input name="NgayApDung" type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Lý do</label>
+        <textarea name="LyDo" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-success">Xác nhận tăng lương</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Hủy</a>
+</form>

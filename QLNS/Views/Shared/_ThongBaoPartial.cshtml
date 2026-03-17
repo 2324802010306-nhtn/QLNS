@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewBag.Title = "_ThongBaoPartial";
+}
+
+<div class="dropdown">
+    <!-- CHUÔNG NHỎ – KHÔNG CÓ CHỮ "THÔNG BÁO" NỮA -->
+    <a href="#" class="text-dark position-relative" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-bell fs-4"></i>
+        <span id="notiCount"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              style="font-size: 0.65rem; display: none;">
+            0
+        </span>
+    </a>
+
+    <div class="dropdown-menu dropdown-menu-end shadow-lg p-0" style="width: 380px;">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-primary text-white">
+            <h6 class="mb-0 fw-bold">Thông báo</h6>
+            <button id="markAllRead" class="btn btn-sm btn-link text-white opacity-75">Đánh dấu tất cả</button>
+        </div>
+
+        <div id="notificationList" class="list-group list-group-flush" style="max-height: 420px; overflow-y: auto;">
+            <div class="text-center p-4 text-muted">
+                <i class="bi bi-hourglass-split fs-1"></i><br>
+                Đang tải thông báo...
+            </div>
+        </div>
+
+        <div class="p-2 border-top text-center bg-light">
+            <a href="@Url.Action("Index", "ThongBao")" class="small text-primary fw-semibold">
+                Xem tất cả thông báo →
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function loadNotifications() {
+        $.get('@Url.Action("GetNotifications", "ThongBao")', function (res) {
+            if (!res.success) {
+                $('#notificationList').html('<div class="p-3 text-center text-muted">Lỗi tải thông báo</div>');
+                return;
+            }
+
+            let html = '';
+            if (res.notifications.length === 0) {
+                html = '<div class="p-4 text-center text-muted"><i class="bi bi-inbox fs-1"></i><br>Không có thông báo nào</div>';
+            } else {
+                res.notifications.forEach(n => {
+                    const link = n.lienket
+                        ? '@Url.Action("ChiTietBaoCao", "Tasks")/' + n.lienket
+                        : 'javascript:void(0)';
+
+                    html += `
+                    <a href="${link}" class="list-group-item list-group-item-action ${n.isNew ? 'bg-light' : ''}">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="bi ${n.isNew ? 'bi-bell-fill text-primary' : 'bi-bell text-muted'}"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="fw-semibold small">${n.tieude}</div>
+                                <div class="text-muted small text-truncate" style="max-width: 300px;">${n.noidung}</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">${n.thoigian}</div>
+                            </div>
+                        </div>
+                    </a>`;
+                });
+            }
+            $('#notificationList').html(html);
+
+            // Badge số lượng
+            if (res.count > 0) {
+                $('#notiCount').text(res.count > 99 ? '99+' : res.count).show();
+            } else {
+                $('#notiCount').hide();
+            }
+        }).fail(() => {
+            $('#notificationList').html('<div class="p-3 text-center text-danger small">Không thể kết nối</div>');
+        });
+    }
+
+    // Đánh dấu tất cả đã đọc
+    $(document).on('click', '#markAllRead', function () {
+        $.post('@Url.Action("MarkAllAsRead", "ThongBao")', function () {
+            loadNotifications();
+        });
+    });
+
+    // Load ngay và mỗi 15 giây
+    $(document).ready(function () {
+        loadNotifications();
+        setInterval(loadNotifications, 15000);
+    });
+</script>
+
